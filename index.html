@@ -3,1808 +3,1353 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fffdf8">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Amal Karim & Neslin Junaid | Wedding Reception</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
 <style>
-:root {
-  --gold: #b3935e;
-  --gold-light: #dfc99e;
-  --gold-dark: #856638;
-  --gold-pale: #eee2c9;
-  --brown: #514638;
-  --muted: #82776b;
-  --white: #fffefa;
-  --ivory: #faf6ed;
-
-  --script: 'Great Vibes', cursive;
-  --heading: 'Cinzel', serif;
-  --body: 'Cormorant Garamond', Georgia, serif;
-  --arabic: 'Amiri', serif;
-}
-
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-}
-
-html.locked,
-html.locked body {
-  overflow: hidden;
+    scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background: #faf7ef;
-  color: var(--brown);
-  font-family: var(--body);
-  -webkit-tap-highlight-color: transparent;
+    background: #fffdf8;
+    color: #51432b;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
 }
 
-/* =================================
-   GOLDEN IVORY BACKGROUND
-================================= */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  background:
-    radial-gradient(ellipse at 10% 15%, rgba(225,209,174,.24), transparent 40%),
-    radial-gradient(ellipse at 90% 65%, rgba(224,206,175,.20), transparent 42%),
-    linear-gradient(145deg,#fffefa 0%,#f9f5eb 48%,#f5efe2 100%);
+:root {
+    --gold: #bd9145;
+    --deep-gold: #8e682b;
+    --light-gold: #ead5a5;
+    --pale-gold: #f8efd9;
+    --white: #fffdf8;
+    --cream: #fbf7ed;
+    --ink: #59472c;
 }
 
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at center,transparent 50%,rgba(151,123,75,.09) 100%);
+/* GENERAL EFFECTS */
+
+.gold-text {
+    background: linear-gradient(110deg, #98702e, #e8ca83, #a77b35, #f0dca9);
+    background-size: 250% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: goldShimmer 5s linear infinite;
 }
 
-/* =================================
-   OPENING CURTAINS
-   PRESERVED AS PROVIDED
-================================= */
-
-.curtains {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  overflow: hidden;
+@keyframes goldShimmer {
+    to { background-position: 250% center; }
 }
 
-.curtains.done {
-  display: none;
+.gold-line {
+    width: 115px;
+    height: 2px;
+    margin: 25px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), #f2dfb3, var(--gold), transparent);
+    position: relative;
 }
 
-.rod {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 13px;
-  z-index: 5;
-  background: linear-gradient(#fff9e9,#c5a36d,#f6e8ca);
-  box-shadow: 0 3px 12px rgba(90,72,42,.14);
-  transition: opacity 1s ease 1.3s;
+.gold-line::after {
+    content: "✧";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    color: var(--gold);
+    padding: 0 12px;
+    font-size: 16px;
 }
 
-.panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.6%;
-  z-index: 2;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(175,150,112,.10),
-      transparent 20%,
-      rgba(255,255,255,.9) 50%,
-      transparent 80%,
-      rgba(175,150,112,.12)
-    ),
-    repeating-linear-gradient(
-      90deg,
-      #fffefa 0,
-      #f7f3eb 12px,
-      #eae2d5 24px,
-      #fffdf8 37px,
-      #f5f0e7 48px
-    );
-  box-shadow:
-    inset 0 0 35px rgba(125,102,69,.10),
-    0 0 20px rgba(90,75,50,.08);
-  transition: transform 2.4s cubic-bezier(.76,0,.2,1);
-  will-change: transform;
+.section-inner {
+    width: min(900px, 100%);
+    margin: auto;
 }
 
-.panel.l {
-  left: 0;
-  transform-origin: left center;
-  border-right: 2px solid rgba(195,164,112,.65);
+section {
+    position: relative;
+    padding: 100px 22px;
+    text-align: center;
+    overflow: hidden;
 }
 
-.panel.r {
-  right: 0;
-  transform-origin: right center;
-  border-left: 2px solid rgba(195,164,112,.65);
+.section-label {
+    color: var(--deep-gold);
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
 }
 
-.panel::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 35px;
-  background:
-    radial-gradient(
-      circle at 50% 15px,
-      transparent 5px,
-      #d8c39c 5.5px 7px,
-      transparent 8px
-    ) 0 0 / 36px 35px repeat-x;
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 400;
+    color: var(--deep-gold);
 }
 
-.panel::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(0,0,0,.035),
-      transparent 30%,
-      rgba(255,255,255,.55) 60%,
-      transparent 85%,
-      rgba(0,0,0,.035)
-    );
+.section-text {
+    font-size: 21px;
+    line-height: 1.9;
+    color: #746344;
 }
 
-.curtains.open .panel.l {
-  transform: translateX(-100%) scaleX(.85);
+/* OPENING SCREEN */
+
+#opening {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center, #fffaf0, #e9d9b8 75%, #c7a96c);
 }
 
-.curtains.open .panel.r {
-  transform: translateX(100%) scaleX(.85);
+.opening-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #fff8df;
+    filter: blur(100px);
+    opacity: .8;
 }
 
-.curtains.open .rod {
-  opacity: 0;
+.opening-content {
+    position: absolute;
+    z-index: 5;
+    width: 90%;
+    text-align: center;
+    transition: opacity 1s ease;
 }
 
-.curtain-msg {
-  position: absolute;
-  inset: 0;
-  z-index: 6;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  text-align: center;
-  color: #695b49;
-  transition: opacity .65s ease;
+.opening-frame {
+    max-width: 650px;
+    margin: auto;
+    padding: 45px 20px;
+    border: 1px solid #b68b43;
+    outline: 1px solid #c9a76a77;
+    outline-offset: 10px;
+    box-shadow: 0 0 40px #b58c4433;
+    background: #fffdf8cc;
+    backdrop-filter: blur(5px);
 }
 
-.curtains.open .curtain-msg {
-  opacity: 0;
+.opening-ornament {
+    color: var(--gold);
+    font-size: 25px;
+    letter-spacing: 12px;
+    margin-bottom: 25px;
 }
 
-.curtain-msg .ar {
-  font-family: var(--arabic);
-  font-size: clamp(29px,7vw,42px);
-  color: #a98651;
-  line-height: 1.8;
+.bismillah {
+    font-family: 'Amiri', serif;
+    font-size: clamp(22px, 4vw, 34px);
+    color: var(--deep-gold);
+    margin-bottom: 25px;
 }
 
-.curtain-msg .en {
-  font-family: var(--heading);
-  font-size: 10px;
-  letter-spacing: .19em;
-  line-height: 1.8;
-  color: #85765f;
+.opening-small {
+    color: #9a773d;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
 }
 
-.curtain-msg .nm {
-  font-family: var(--script);
-  font-size: clamp(65px,15vw,112px);
-  line-height: 1.15;
-  color: #96764b;
-  margin: 18px 0 5px;
-  text-shadow: 0 4px 15px rgba(163,128,72,.12);
+.opening-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(43px, 8vw, 76px);
+    line-height: 1.5;
+    margin: 12px 0;
 }
 
-.curtain-msg .sub {
-  font-family: var(--body);
-  font-size: 22px;
-  font-style: italic;
-  color: #95816b;
-  letter-spacing: .05em;
+.opening-date {
+    color: #806439;
+    font-size: 17px;
+    letter-spacing: 4px;
+    margin: 15px 0 30px;
 }
 
-/* =================================
-   LARGER FALLING PETALS
-================================= */
-
-.petals {
-  position: fixed;
-  inset: 0;
-  z-index: 15;
-  overflow: hidden;
-  pointer-events: none;
+.join-btn {
+    border: 1px solid var(--gold);
+    padding: 15px 35px;
+    background: linear-gradient(120deg, #b78b45, #e9d5a6, #b78b45);
+    background-size: 200% auto;
+    color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: .5s;
+    box-shadow: 0 5px 20px #b58c4444;
+    animation: buttonGlow 3s infinite;
 }
 
-.petal {
-  position: absolute;
-  top: -65px;
-  left: var(--left);
-  width: var(--size);
-  height: calc(var(--size) * 1.42);
-
-  background:
-    radial-gradient(
-      ellipse at 32% 25%,
-      #ffffff 0%,
-      #fffdf7 42%,
-      #f4e8d2 76%,
-      #ddc69f 100%
-    );
-
-  border: 1px solid rgba(194,164,116,.38);
-  border-radius: 85% 12% 80% 18%;
-
-  opacity: 0;
-  filter: drop-shadow(0 3px 4px rgba(137,111,72,.16));
-
-  animation:
-    petalFall var(--duration) linear var(--delay) infinite;
+.join-btn:hover {
+    background-position: right center;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #b58c4466;
 }
 
-@keyframes petalFall {
-  0% {
-    transform: translate3d(0,-8vh,0) rotate(0deg);
+@keyframes buttonGlow {
+    50% { box-shadow: 0 0 25px #d3ad6766; }
+}
+
+/* DOUBLE DOORS */
+
+.door {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    z-index: 3;
+    background:
+        radial-gradient(ellipse at center, #f4e2bb 0%, transparent 60%),
+        linear-gradient(90deg, #a77b37, #e4c887 25%, #b38a47 60%, #8b642e);
+    box-shadow: inset 0 0 35px #63451c88, 0 0 25px #80602d55;
+    border: 5px solid #a77b37;
+    transition: transform 2.7s cubic-bezier(.77, 0, .18, 1);
+}
+
+.door::before {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border: 2px solid #fff0c8;
+    outline: 1px solid #805d2c;
+    outline-offset: 8px;
+    background:
+        repeating-linear-gradient(45deg, transparent 0 25px, #fff5d41c 26px 27px);
+}
+
+.door::after {
+    content: "۞";
+    position: absolute;
+    top: 50%;
+    color: #fff2ce;
+    font-size: clamp(45px, 7vw, 85px);
+    transform: translateY(-50%);
+    text-shadow: 0 0 20px #fff3cf;
+}
+
+.left-door {
+    left: 0;
+    transform-origin: left center;
+}
+
+.left-door::after {
+    right: 15px;
+}
+
+.right-door {
+    right: 0;
+    transform-origin: right center;
+}
+
+.right-door::after {
+    left: 15px;
+}
+
+#opening.open .left-door {
+    transform: perspective(1200px) rotateY(-110deg);
+}
+
+#opening.open .right-door {
+    transform: perspective(1200px) rotateY(110deg);
+}
+
+#opening.open .opening-content {
     opacity: 0;
-  }
-
-  9% {
-    opacity: var(--opacity);
-  }
-
-  30% {
-    transform: translate3d(var(--sway),30vh,0) rotate(115deg);
-  }
-
-  58% {
-    transform: translate3d(calc(var(--sway)*-.45),63vh,0) rotate(240deg);
-  }
-
-  88% {
-    opacity: var(--opacity);
-  }
-
-  100% {
-    transform: translate3d(calc(var(--sway)*.7),112vh,0) rotate(420deg);
-    opacity: 0;
-  }
+    pointer-events: none;
 }
 
-/* =================================
-   SMALL WHITE BUTTERFLIES
-================================= */
-
-.butterflies {
-  position: fixed;
-  inset: 0;
-  z-index: 35;
-  pointer-events: none;
-  overflow: hidden;
+#opening.hide {
+    display: none;
 }
 
-.butterfly {
-  position: absolute;
-  width: var(--size);
-  height: var(--size);
-  left: -100px;
-  top: var(--top);
-  opacity: 0;
-  animation: butterflyFlight var(--duration) ease-in-out var(--delay) infinite;
-  filter: drop-shadow(0 0 5px rgba(255,255,255,.95));
+/* MAIN WEBSITE */
+
+#main {
+    display: none;
+    background: var(--white);
 }
 
-.butterfly svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  animation: butterflyBob 2.8s ease-in-out infinite;
+#main.show {
+    display: block;
+    animation: mainReveal 1.8s ease;
 }
 
-.b-wing {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: flap .20s ease-in-out infinite alternate;
+@keyframes mainReveal {
+    from { opacity: 0; filter: blur(8px); }
+    to { opacity: 1; filter: blur(0); }
 }
 
-@keyframes flap {
-  from { transform: scaleX(1); }
-  to { transform: scaleX(.22); }
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fffdf8ee;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #c6a36566;
+    padding: 17px 10px;
+    box-shadow: 0 5px 20px #8d71301a;
 }
 
-@keyframes butterflyBob {
-  0%,100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-12px) rotate(6deg); }
+.nav-inner {
+    display: flex;
+    justify-content: center;
+    gap: clamp(15px, 4vw, 40px);
+    flex-wrap: wrap;
 }
 
-@keyframes butterflyFlight {
-  0% { left: -12%; top: var(--top); opacity: 0; }
-  12% { opacity: .8; }
-  30% { top: calc(var(--top) - 65px); }
-  55% { top: calc(var(--top) + 35px); }
-  78% { top: calc(var(--top) - 45px); }
-  90% { opacity: .8; }
-  100% { left: 112%; top: var(--top); opacity: 0; }
+nav a {
+    color: #765a2d;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 2px;
+    transition: .3s;
 }
 
-/* =================================
-   MAIN INVITATION
-================================= */
-
-#experience {
-  position: relative;
-  z-index: 2;
-  padding: 100px 14px 150px;
+nav a:hover {
+    color: #c3994d;
 }
 
-.invitation {
-  width: 100%;
-  max-width: 900px;
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 105px;
+/* HERO */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 35%, #fff 0%, #fffdf8 50%, #f3e8d1 100%);
+    padding: 80px 20px;
 }
 
-.cw {
-  width: min(660px,93vw);
-  perspective: 1400px;
-  position: relative;
+.hero::before,
+.hero::after {
+    content: "✧";
+    position: absolute;
+    color: #c4a164;
+    font-size: 45px;
+    opacity: .55;
+    animation: twinkle 3s ease-in-out infinite;
 }
 
-/* =================================
-   CENTRE SCROLL REVEAL
-================================= */
+.hero::before {
+    top: 15%;
+    left: 12%;
+}
+
+.hero::after {
+    bottom: 15%;
+    right: 12%;
+    animation-delay: 1.5s;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: .25; transform: scale(.8) rotate(0); }
+    50% { opacity: .9; transform: scale(1.2) rotate(45deg); }
+}
+
+.hero-content {
+    width: min(850px, 100%);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 31px;
+    color: var(--deep-gold);
+    margin-bottom: 30px;
+}
+
+.hero-small {
+    color: #9b783e;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 9vw, 95px);
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.hero-description {
+    color: #796748;
+    font-size: 21px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+}
+
+.hero-date {
+    margin-top: 30px;
+    color: var(--deep-gold);
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+/* INVITATION */
+
+.invitation-section {
+    background: linear-gradient(135deg, #fbf7ed, #fffdf8, #f4ead5);
+}
+
+.invitation-card {
+    max-width: 760px;
+    margin: 40px auto;
+    padding: clamp(30px, 6vw, 65px);
+    position: relative;
+    background: #fffefa;
+    border: 1px solid #c4a164;
+    outline: 1px solid #c4a16466;
+    outline-offset: 9px;
+    box-shadow: 0 15px 50px #8d71301b;
+}
+
+.invitation-card::before,
+.invitation-card::after {
+    content: "❋";
+    position: absolute;
+    color: #b68c49;
+    font-size: 30px;
+}
+
+.invitation-card::before {
+    top: 15px;
+    left: 18px;
+}
+
+.invitation-card::after {
+    bottom: 15px;
+    right: 18px;
+}
+
+.invite-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.6;
+    color: var(--deep-gold);
+}
+
+.address {
+    color: #887454;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+.invite-text {
+    color: #796748;
+    font-size: 21px;
+    line-height: 1.9;
+    margin: 30px auto;
+}
+
+.couple-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(44px, 8vw, 67px);
+    line-height: 1.5;
+}
+
+.grandparents {
+    color: #887454;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-top: 12px;
+}
+
+.with-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: var(--gold);
+    margin: 15px 0;
+}
+
+/* COUPLE SECTION */
+
+.couple-section {
+    background: #fffdf8;
+}
+
+.couple-panel {
+    border: 1px solid #d0b579;
+    padding: 40px 20px;
+    margin: 35px auto;
+    max-width: 680px;
+    background: linear-gradient(145deg, #fff, #faf4e8);
+    box-shadow: 0 10px 35px #a17c3a14;
+    transition: .5s;
+}
+
+.couple-panel:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 45px #a17c3a2c;
+}
+
+.family-label {
+    color: #a27a3b;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 15px 0;
+}
+
+.family-text {
+    color: #766345;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* EVENT DETAILS */
+
+.event-section {
+    background: linear-gradient(135deg, #f5ead4, #fffdf8, #f4e9d4);
+}
+
+.event-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.event-item {
+    position: relative;
+    padding: 35px 15px;
+    background: #fffefa;
+    border: 1px solid #c4a164;
+    box-shadow: 0 10px 30px #8d71301a;
+    transition: .5s;
+    overflow: hidden;
+}
+
+.event-item::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -150%;
+    left: -150%;
+    background: linear-gradient(120deg, transparent, #e9d4a655, transparent);
+    transition: .8s;
+}
+
+.event-item:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+.event-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #8d713044;
+}
+
+.event-icon {
+    font-size: 30px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.event-heading {
+    color: #a17b3e;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.event-value {
+    color: #645233;
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.count-box {
+    min-width: 90px;
+    padding: 20px 12px;
+    border: 1px solid #c4a164;
+    background: #fffefa;
+    box-shadow: 0 5px 20px #8d713018;
+}
+
+.count-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: var(--deep-gold);
+}
+
+.count-label {
+    color: #a17b3e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* VENUE */
+
+.venue-section {
+    background: #fffdf8;
+}
+
+.venue-card {
+    padding: 45px 20px;
+    max-width: 720px;
+    margin: 35px auto;
+    border: 1px solid #c4a164;
+    outline: 1px solid #c4a16444;
+    outline-offset: 8px;
+    background: linear-gradient(145deg, #fffefa, #faf3e5);
+}
+
+.venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 5vw, 38px);
+    color: var(--deep-gold);
+    line-height: 1.5;
+}
+
+.venue-address {
+    color: #796748;
+    font-size: 21px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.map-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 14px 32px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(120deg, #bd9145, #e7d19f);
+    color: white;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: .4s;
+}
+
+.map-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #a17c3a44;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: linear-gradient(135deg, #f7efdf, #fffdf8);
+}
+
+.contact-names {
+    font-family: 'Playfair Display', serif;
+    color: var(--deep-gold);
+    font-size: 25px;
+    line-height: 1.8;
+}
+
+.contact-number {
+    color: #786442;
+    font-size: 21px;
+    line-height: 2;
+    margin-top: 15px;
+}
+
+.contact-number a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-number a:hover {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(135deg, #b38b49, #e3d0a6, #ad8240);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.footer-small {
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.footer-message {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+footer p {
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+/* MUSIC BUTTON */
+
+.music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 500;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 1px solid #b68b43;
+    background: linear-gradient(135deg, #fff, #f0dfb9);
+    color: #936d31;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #a17c3a44;
+    transition: .3s;
+}
+
+.music-btn:hover {
+    transform: scale(1.12) rotate(10deg);
+}
+
+/* FLOATING SPARKLES */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    top: -30px;
+    color: #c5a05e;
+    opacity: .6;
+    animation: particleFall linear forwards;
+    text-shadow: 0 0 8px #e9d7a5;
+}
+
+@keyframes particleFall {
+    0% {
+        transform: translateY(-30px) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: .7; }
+    85% { opacity: .6; }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* REVEAL EFFECT */
 
 .reveal {
-  opacity: 0;
-  transform: translate3d(-90px,90px,0) rotate(-3deg) scale(.91);
-  filter: blur(5px);
-
-  transition:
-    opacity 1s ease,
-    transform 1.25s cubic-bezier(.16,1,.3,1),
-    filter 1s ease;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
 }
 
-.reveal:nth-child(even) {
-  transform: translate3d(90px,90px,0) rotate(3deg) scale(.91);
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: translate3d(0,0,0) rotate(0) scale(1);
-  filter: blur(0);
-}
-
-/* =================================
-   DECORATIVE LUXURY CARDS
-================================= */
-
-.card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 54px 43px 56px;
-  text-align: center;
-
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,1),transparent 65%),
-    radial-gradient(ellipse at 0% 100%,rgba(226,207,168,.20),transparent 48%),
-    radial-gradient(ellipse at 100% 0%,rgba(233,216,184,.25),transparent 48%),
-    linear-gradient(145deg,#fffefa 0%,#fffdf7 48%,#f8f0e2 100%);
-
-  border: 1px solid rgba(179,147,94,.85);
-
-  box-shadow:
-    0 24px 60px rgba(88,72,47,.15),
-    0 7px 20px rgba(88,72,47,.07),
-    inset 0 0 30px rgba(255,255,255,.95),
-    inset 0 0 65px rgba(207,181,137,.09);
-
-  outline: 1px solid rgba(194,165,115,.38);
-  outline-offset: -10px;
-
-  transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition: transform .3s ease;
-}
-
-/* Inner double border */
-
-.card::before {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  z-index: -1;
-  pointer-events: none;
-  border: 1px solid rgba(180,147,95,.48);
-  outline: 1px solid rgba(180,147,95,.18);
-  outline-offset: 6px;
-}
-
-/* Soft light reflection */
-
-.card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      circle at var(--mx,50%) var(--my,0%),
-      rgba(255,255,255,.85),
-      transparent 55%
-    );
-}
-
-/* Decorative corner ornaments */
-
-.card .content {
-  position: relative;
-  z-index: 1;
-}
-
-.card .content::before,
-.card .content::after {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #c2a16d;
-  font-size: 18px;
-  letter-spacing: .5em;
-  pointer-events: none;
-}
-
-.card .content::before {
-  content: "❧  ✧  ❧";
-  top: -36px;
-}
-
-.card .content::after {
-  content: "✧";
-  bottom: -38px;
-  font-size: 15px;
-}
-
-/* Four ornamental corner details */
-
-.card .corner {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  z-index: 2;
-  pointer-events: none;
-  color: #b99a69;
-  font-size: 23px;
-  line-height: 1;
-}
-
-.corner.tl { top: 20px; left: 21px; }
-.corner.tr { top: 20px; right: 21px; transform: scaleX(-1); }
-.corner.bl { bottom: 20px; left: 21px; transform: scaleY(-1); }
-.corner.br { bottom: 20px; right: 21px; transform: scale(-1); }
-
-/* Card side decoration */
-
-.card .side-ornament {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: rgba(179,147,94,.42);
-  font-size: 21px;
-  writing-mode: vertical-rl;
-  letter-spacing: .35em;
-  pointer-events: none;
-}
-
-.card .side-ornament.left { left: 24px; }
-.card .side-ornament.right { right: 24px; }
-
-/* =================================
-   TYPOGRAPHY
-================================= */
-
-.eyebrow {
-  font-family: var(--heading);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .28em;
-  text-transform: uppercase;
-  color: #a1814e;
-  line-height: 1.8;
-}
-
-.script {
-  font-family: var(--script);
-  font-weight: 400;
-  font-size: clamp(65px,14vw,88px);
-  line-height: 1.15;
-  color: #a1814e;
-  margin: 12px 0;
-}
-
-.script.alt { color: #b18c69; }
-
-.with {
-  font-family: var(--script);
-  font-size: 42px;
-  color: #ad9a7e;
-  margin: 3px 0;
-}
-
-.title {
-  font-family: var(--body);
-  font-size: clamp(31px,6vw,40px);
-  font-weight: 500;
-  font-style: italic;
-  color: #574c3e;
-  line-height: 1.25;
-  margin: 14px 0;
-}
-
-.text {
-  font-family: var(--body);
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 1.6;
-  color: #554b3f;
-}
-
-.small {
-  font-family: var(--body);
-  font-size: 19px;
-  line-height: 1.6;
-  font-style: italic;
-  color: #817568;
-}
-
-.ar {
-  font-family: var(--arabic);
-  font-size: clamp(28px,6vw,35px);
-  line-height: 1.9;
-  color: #a98651;
-}
-
-.hl {
-  color: #a17b51;
-  font-weight: 600;
-}
-
-.hl2 {
-  color: #947344;
-  font-weight: 600;
-}
-
-/* =================================
-   GOLD DECORATIONS
-================================= */
-
-.orn {
-  color: #c1a477;
-  font-size: 23px;
-  letter-spacing: .45em;
-  margin: 19px 0;
-}
-
-.rule {
-  position: relative;
-  height: 1px;
-  width: 72%;
-  margin: 25px auto;
-  background: linear-gradient(90deg,transparent,#c3a36e,transparent);
-}
-
-.rule::after {
-  content: "✦";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%,-52%);
-  padding: 0 9px;
-  font-size: 12px;
-  color: #b39563;
-  background: #fffefa;
-}
-
-.month {
-  font-family: var(--heading);
-  font-size: 20px;
-  letter-spacing: .4em;
-  text-transform: uppercase;
-  color: #a47d4d;
-  margin-top: 10px;
-  padding-left: .4em;
-}
-
-.bignum {
-  font-family: var(--heading);
-  font-weight: 600;
-  font-size: clamp(72px,17vw,105px);
-  color: #ad8b58;
-  line-height: 1.1;
-  margin: 8px 0;
-  text-shadow: 0 4px 14px rgba(154,119,68,.10);
-}
-
-/* =================================
-   INDIVIDUAL CARD VARIATIONS
-================================= */
-
-.c1 {
-  background:
-    radial-gradient(ellipse at center,rgba(255,255,255,.98),transparent 70%),
-    linear-gradient(145deg,#fffefa,#f5ead6);
-}
-
-.c2 {
-  background:
-    radial-gradient(circle at 50% 0%,rgba(255,255,255,.95),transparent 65%),
-    linear-gradient(145deg,#fffefa,#f4e9dc);
-}
-
-.c3 {
-  background:
-    radial-gradient(ellipse at 0% 100%,rgba(225,207,175,.25),transparent 50%),
-    linear-gradient(145deg,#fffefa,#f2ecdf);
-}
-
-.c4 {
-  background:
-    radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),transparent 65%),
-    linear-gradient(145deg,#fffefa,#f4ead5);
-}
-
-.c5 {
-  background:
-    radial-gradient(ellipse at 100% 0%,rgba(220,205,172,.25),transparent 50%),
-    linear-gradient(145deg,#fffefa,#f0f0e5);
-}
-
-.c6 {
-  background:
-    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.95),transparent 65%),
-    linear-gradient(145deg,#fffefa,#f3e9d8);
-}
-
-.c7 {
-  background:
-    radial-gradient(ellipse at 0% 0%,rgba(224,204,173,.22),transparent 50%),
-    linear-gradient(145deg,#fffefa,#f5eae3);
-}
-
-.c8 {
-  background:
-    radial-gradient(circle at 50% 0%,rgba(255,255,255,1),transparent 65%),
-    linear-gradient(145deg,#fffefa,#f1e5d0);
-}
-
-/* =================================
-   COUNTDOWN
-================================= */
-
-.cd {
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 9px;
-  max-width: 370px;
-  margin: 24px auto 5px;
-}
-
-.cd div {
-  padding: 13px 4px 10px;
-  background: linear-gradient(145deg,#fffefa,#f6eddd);
-  border: 1px solid rgba(184,150,99,.55);
-  box-shadow: 0 5px 15px rgba(110,89,55,.08);
-}
-
-.cd b {
-  display: block;
-  font-family: var(--heading);
-  font-size: 27px;
-  font-weight: 600;
-  color: #a17c4d;
-  transition: transform .25s;
-}
-
-.cd b.pop { transform: scale(1.17); }
-
-.cd span {
-  font-family: var(--heading);
-  font-size: 9px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #81766a;
-}
-
-/* =================================
-   BUTTONS
-================================= */
-
-.btns {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 11px;
-  margin-top: 23px;
-}
-
-.btn {
-  position: relative;
-  overflow: hidden;
-  display: inline-block;
-  cursor: pointer;
-  padding: 14px 22px;
-  font-family: var(--heading);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  color: #78613d;
-  background: linear-gradient(145deg,#fffefa,#f6eddd);
-  border: 1px solid #bba071;
-  border-radius: 2px;
-  text-decoration: none;
-  box-shadow: 0 5px 15px rgba(93,73,43,.09);
-  transition: transform .3s,box-shadow .3s,background .3s;
-}
-
-.btn.ghost {
-  background: transparent;
-  color: #786c5b;
-  border-color: #c5ad84;
-}
-
-.btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -90%;
-  width: 55%;
-  height: 100%;
-  background: linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);
-  transform: skewX(-20deg);
-  transition: left .7s;
-}
-
-.btn:hover {
-  transform: translateY(-3px);
-  background: #f7f1e4;
-  box-shadow: 0 9px 20px rgba(93,73,43,.14);
-}
-
-.btn:hover::after { left: 140%; }
-
-.tel {
-  color: #9c7854;
-  text-decoration: none;
-  border-bottom: 1px dashed currentColor;
-  padding-bottom: 2px;
-  font-weight: 600;
-}
-
-/* =================================
-   WAX SEAL - TEXT FITS INSIDE
-================================= */
-
-.seal {
-  width: 112px;
-  height: 112px;
-  flex-shrink: 0;
-  margin: 25px auto 12px;
-  padding: 0;
-
-  border-radius: 50%;
-  border: 2px solid rgba(255,248,225,.85);
-
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-family: var(--heading);
-  font-size: 23px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  line-height: 1;
-  color: #71552e;
-
-  background:
-    radial-gradient(circle at 33% 25%,#fff9e8 0%,#ead5a9 38%,#d1b078 72%,#ae8950 100%);
-
-  box-shadow:
-    0 9px 22px rgba(96,73,39,.2),
-    inset 0 0 0 5px rgba(255,255,255,.42),
-    inset 0 0 0 9px rgba(120,88,40,.18),
-    inset 0 0 18px rgba(255,255,255,.4);
-
-  animation: sealPulse 2.8s ease-in-out infinite;
-  transition: transform .5s cubic-bezier(.3,1.5,.5,1);
-}
-
-.seal span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 72px;
-  height: 72px;
-  border: 1px solid rgba(113,85,46,.42);
-  border-radius: 50%;
-  padding: 0;
-  white-space: nowrap;
-  text-align: center;
-}
-
-.seal.open {
-  animation: none;
-  transform: scale(.88) rotate(-12deg);
-}
-
-@keyframes sealPulse {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.055); }
-}
-
-.seal-cap {
-  font-family: var(--body);
-  font-size: 19px;
-  font-style: italic;
-  color: #927b61;
-}
-
-.dua {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height .9s ease,opacity .9s ease,margin .9s ease;
-}
-
-.dua.show {
-  max-height: 360px;
-  opacity: 1;
-  margin-top: 22px;
-}
-
-/* =================================
-   SPARKLES
-================================= */
-
-.sp {
-  position: fixed;
-  z-index: 45;
-  pointer-events: none;
-  width: 0;
-  height: 0;
-  font-size: var(--size,12px);
-  color: #fff;
-  text-shadow: 0 0 7px #fff,0 0 15px #e6d3ac;
-  animation: sparkle 1.5s ease-out forwards;
-}
-
-.sp::before {
-  content: "✦";
-  position: absolute;
-  transform: translate(-50%,-50%);
-}
-
-@keyframes sparkle {
-  0% { opacity: 0; transform: scale(.2) rotate(0); }
-  20% { opacity: 1; transform: scale(1.2) rotate(45deg); }
-  100% { opacity: 0; transform: translateY(25px) scale(.1) rotate(180deg); }
-}
-
-/* =================================
-   TOAST
-================================= */
-
-.toast {
-  position: fixed;
-  z-index: 1100;
-  left: 50%;
-  bottom: 30px;
-  transform: translate(-50%,20px);
-  background: rgba(111,91,62,.96);
-  color: #fffaf0;
-  padding: 12px 20px;
-  font-family: var(--body);
-  font-size: 18px;
-  border: 1px solid #d5bd93;
-  opacity: 0;
-  pointer-events: none;
-  transition: .4s;
-  max-width: 88vw;
-  text-align: center;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%,0);
-}
-
-/* =================================
-   MOBILE
-================================= */
-
-@media(max-width:640px) {
-  #experience {
-    padding: 65px 8px 110px;
-  }
-
-  .invitation {
-    gap: 75px;
-  }
-
-  .cw { width: 95vw; }
-
-  .card {
-    padding: 43px 23px 46px;
-  }
-
-  .card::before { inset: 13px; }
-
-  .card .corner {
-    font-size: 18px;
-    width: 25px;
-    height: 25px;
-  }
-
-  .card .side-ornament {
-    font-size: 15px;
-  }
-
-  .card .side-ornament.left { left: 16px; }
-  .card .side-ornament.right { right: 16px; }
-
-  .script {
-    font-size: clamp(57px,14vw,76px);
-  }
-
-  .title { font-size: 30px; }
-  .text { font-size: 20px; }
-  .small { font-size: 17px; }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: .22em;
-  }
-
-  .btn {
-    padding: 12px 15px;
-    font-size: 10px;
-  }
-
-  .cd { gap: 5px; }
-  .cd b { font-size: 22px; }
-
-  .butterfly { opacity: .8; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .petal,
-  .butterfly,
-  .seal {
-    animation: none !important;
-  }
-
-  .reveal {
+.reveal.active {
     opacity: 1;
-    transform: none;
-    filter: none;
-    transition: none;
-  }
+    transform: translateY(0);
 }
 
-button {
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-}
+/* MOBILE */
 
-button:focus { outline: none; }
-.open-invitation {
-  margin-top: 32px;
-  padding: 14px 28px;
-  color: #947344;
-  background: rgba(255,255,255,.65);
-  border: 1px solid #c6a875;
-  font-family: var(--heading);
-  font-size: 10px;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  cursor: pointer;
-  box-shadow: 0 5px 18px rgba(130,100,55,.10);
-  transition: .35s ease;
-}
+@media (max-width: 650px) {
+    section {
+        padding: 70px 18px;
+    }
 
-.open-invitation span {
-  margin-left: 9px;
-  font-size: 15px;
-}
+    .event-box {
+        grid-template-columns: 1fr;
+    }
 
-.open-invitation:hover {
-  background: #fffaf0;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px rgba(130,100,55,.17);
-}
-.couple-calligraphy {
-  font-family: 'Alex Brush', cursive;
-  font-size: clamp(75px, 15vw, 105px);
-  font-weight: 400;
-  line-height: 1.2;
-  color: #a17b48;
-  margin: 12px 0;
+    .nav-inner {
+        gap: 13px 18px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .opening-frame {
+        padding: 35px 15px;
+    }
+
+    .invitation-card {
+        padding: 35px 20px;
+    }
+
+    .hero {
+        min-height: 78vh;
+    }
+
+    .music-btn {
+        width: 48px;
+        height: 48px;
+        bottom: 18px;
+        right: 18px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- AUTOMATIC WHITE CURTAIN OPENING - UNCHANGED -->
+<audio id="bgMusic" loop>
+    <source src="wedding.mp3" type="audio/mpeg">
+</audio>
 
-<div class="curtains" id="curtains">
-  <div class="rod"></div>
-  <div class="panel l"></div>
-  <div class="panel r"></div>
+<!-- OPENING DOORS -->
 
-  <div class="curtain-msg">
-    <p class="ar">
-      بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-    </p>
+<div id="opening">
 
-    <p class="en">
-      In the Name of Allah · The Most Gracious, Most Merciful
-    </p>
+    <div class="opening-glow"></div>
 
-    <p class="nm">
-      Amal Karim &amp; Neslin Junaid
-    </p>
+    <div class="opening-content">
+        <div class="opening-frame">
 
-    <p class="sub">
-      A Celebration of Love <br>
-       <button class="open-invitation" id="openInvitation" type="button">
-  Tap to Open Invitation <span>✧</span>
+            <div class="opening-ornament">✧ ❋ ✧</div>
+
+            <div class="bismillah">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <p class="opening-small">Wedding Reception</p>
+
+            <h1 class="opening-names gold-text">
+                Amal Karim<br>&<br>Neslin Junaid
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <p class="opening-date">SUNDAY · 03 JANUARY 2027</p>
+
+            <button class="join-btn" onclick="openInvitation()">
+                JOIN THE INVITATION
+            </button>
+
+            <div class="opening-ornament" style="margin-top:30px;margin-bottom:0;">
+                ✧ ❋ ✧
+            </div>
+
+        </div>
+    </div>
+
+    <div class="door left-door"></div>
+    <div class="door right-door"></div>
+
+</div>
+
+<div id="particles"></div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="main">
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#home">HOME</a>
+            <a href="#invitation">INVITATION</a>
+            <a href="#couple">FAMILIES</a>
+            <a href="#event">RECEPTION</a>
+            <a href="#venue">VENUE</a>
+            <a href="#contact">CONTACT</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="hero-content reveal">
+
+            <div class="hero-bismillah">
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </div>
+
+            <p class="hero-small">Together with our families</p>
+
+            <h1 class="hero-names gold-text">
+                Amal Karim<br>&<br>Neslin Junaid
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <p class="hero-description">
+                Two families, one beautiful celebration.<br>
+                With the blessings of Allah, we invite you<br>
+                to share this joyous occasion with us.
+            </p>
+
+            <p class="hero-date">
+                INSHA ALLAH · SUNDAY, 3 JANUARY 2027
+            </p>
+
+        </div>
+    </section>
+
+    <!-- INVITATION -->
+
+    <section class="invitation-section" id="invitation">
+        <div class="section-inner reveal">
+
+            <p class="section-label">With the blessings of Allah</p>
+            <h2 class="section-title">The Invitation</h2>
+            <div class="gold-line"></div>
+
+            <div class="invitation-card">
+
+                <p class="section-text" style="font-size:18px;">
+                    "IN THE NAME OF ALLAH THE MOST GRACIOUS,
+                    MOST MERCIFUL"
+                </p>
+
+                <div class="gold-line"></div>
+
+                <p class="invite-text">We,</p>
+
+                <h3 class="invite-heading">
+                    Mr. K.A. Abdul Jaleel<br>
+                    & Mrs. Mumina Abdul Jaleel
+                </h3>
+
+                <p class="address">
+                    Kariyampilly House,<br>
+                    Airport Road, Manjaly,<br>
+                    Mannam P.O., North Paravur
+                </p>
+
+                <p class="invite-text">
+                    Cordially invite you and your family
+                    to grace the auspicious occasion of the
+                    wedding reception of our beloved son
+                </p>
+
+                <h2 class="couple-name gold-text">Amal Karim</h2>
+
+                <p class="grandparents">
+                    Grandson of<br>
+                    Late K.M. Abdu & Late Beyumma Abdu<br>
+                    Kariyampilly House, Manjaly<br><br>
+                    Late Moidu & Late Aishu Moidu<br>
+                    Vadakkeveetil House, Edavanakkad
+                </p>
+
+                <div class="with-text">With</div>
+
+                <h2 class="couple-name gold-text">Neslin Junaid</h2>
+
+                <p class="grandparents">
+                    Daughter of<br>
+                    Mr. Junaid A.P & Mrs. Sajitha Junaid<br>
+                    Ayath House, Erumathala P.O., Aluva
+                </p>
+
+                <div class="gold-line"></div>
+
+                <p class="section-label">Insha Allah</p>
+
+                <p class="invite-text">
+                    Your esteemed presence with family
+                    will make this celebration truly memorable.
+                </p>
+
+                <div class="opening-ornament">✧ ❋ ✧</div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAMILIES -->
+
+    <section class="couple-section" id="couple">
+        <div class="section-inner reveal">
+
+            <p class="section-label">A celebration of togetherness</p>
+            <h2 class="section-title">Our Families</h2>
+            <div class="gold-line"></div>
+
+            <div class="couple-panel">
+
+                <div class="opening-ornament">✧</div>
+
+                <p class="family-label">The Groom's Family</p>
+
+                <h3 class="invite-heading">
+                    Mr. K.A. Abdul Jaleel<br>
+                    & Mrs. Mumina Abdul Jaleel
+                </h3>
+
+                <p class="family-text">
+                    Kariyampilly House<br>
+                    Manjaly, North Paravur
+                </p>
+
+                <div class="gold-line"></div>
+
+                <p class="family-label">The Bride's Family</p>
+
+                <h3 class="invite-heading">
+                    Mr. Junaid A.P<br>
+                    & Mrs. Sajitha Junaid
+                </h3>
+
+                <p class="family-text">
+                    Ayath House<br>
+                    Erumathala P.O., Aluva
+                </p>
+
+                <div class="opening-ornament" style="margin-top:25px;">
+                    ✧
+                </div>
+
+            </div>
+
+            <p class="section-text">
+                May this new beginning be filled with
+                peace, love and countless blessings.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- RECEPTION -->
+
+    <section class="event-section" id="event">
+        <div class="section-inner reveal">
+
+            <p class="section-label">Please save the date</p>
+            <h2 class="section-title">The Reception</h2>
+            <div class="gold-line"></div>
+
+            <p class="section-text">
+                We would be delighted to celebrate
+                this special evening with you.
+            </p>
+
+            <div class="event-box">
+
+                <div class="event-item">
+                    <div class="event-icon">✧</div>
+                    <p class="event-heading">DATE</p>
+                    <p class="event-value">
+                        Sunday<br>
+                        3 January 2027<br>
+                        <span style="font-size:16px;color:#9b8154;">
+                            1448 Rajab 25
+                        </span>
+                    </p>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-icon">◷</div>
+                    <p class="event-heading">TIME</p>
+                    <p class="event-value">
+                        6:00 PM<br>
+                        to<br>
+                        9:00 PM
+                    </p>
+                </div>
+
+                <div class="event-item">
+                    <div class="event-icon">⌖</div>
+                    <p class="event-heading">VENUE</p>
+                    <p class="event-value">
+                        Ranganath<br>
+                        Kalyanamandapam<br>
+                        North Paravur
+                    </p>
+                </div>
+
+            </div>
+
+            <h2 class="section-title" style="margin-top:70px;">
+                Counting the Moments
+            </h2>
+
+            <div class="gold-line"></div>
+
+            <div class="countdown">
+
+                <div class="count-box">
+                    <div class="count-number" id="days">00</div>
+                    <div class="count-label">DAYS</div>
+                </div>
+
+                <div class="count-box">
+                    <div class="count-number" id="hours">00</div>
+                    <div class="count-label">HOURS</div>
+                </div>
+
+                <div class="count-box">
+                    <div class="count-number" id="minutes">00</div>
+                    <div class="count-label">MINUTES</div>
+                </div>
+
+                <div class="count-box">
+                    <div class="count-number" id="seconds">00</div>
+                    <div class="count-label">SECONDS</div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VENUE -->
+
+    <section class="venue-section" id="venue">
+        <div class="section-inner reveal">
+
+            <p class="section-label">We look forward to welcoming you</p>
+            <h2 class="section-title">The Venue</h2>
+            <div class="gold-line"></div>
+
+            <div class="venue-card">
+
+                <div class="opening-ornament">✧ ❋ ✧</div>
+
+                <h3 class="venue-name">
+                    Ranganath Kalyanamandapam
+                </h3>
+
+                <p class="venue-address">
+                    North Paravur, Kerala
+                </p>
+
+                <a class="map-btn"
+                   href="https://www.google.com/maps/search/?api=1&query=Ranganath+Kalyanamandapam+North+Paravur"
+                   target="_blank" rel="noopener">
+                    VIEW LOCATION ↗
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contact">
+        <div class="section-inner reveal">
+
+            <p class="section-label">For further details</p>
+            <h2 class="section-title">With Love</h2>
+            <div class="gold-line"></div>
+
+            <h3 class="contact-names">
+                Mohammed Anuf<br>
+                Hiba Jabbar
+            </h3>
+
+            <p class="section-text" style="margin-top:20px;">
+                Contact
+            </p>
+
+            <p class="contact-number">
+                <a href="tel:9846197559">9846197559</a><br>
+                <a href="tel:9995985703">9995985703</a>
+            </p>
+
+            <div class="gold-line"></div>
+
+            <p class="section-text">
+                Your presence and blessings are
+                our greatest gifts.
+            </p>
+
+            <div class="opening-ornament" style="margin-top:25px;">
+                ✧ ❋ ✧
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p class="footer-small">WITH THE BLESSINGS OF ALLAH</p>
+
+        <div class="footer-message">
+            A Beautiful Beginning
+        </div>
+
+        <p>03 · 01 · 2027</p>
+
+        <p style="margin-top:25px;font-size:12px;">
+            MADE WITH LOVE
+        </p>
+    </footer>
+
+</div>
+
+<!-- MUSIC BUTTON -->
+
+<button class="music-btn" id="musicBtn"
+        onclick="toggleMusic()" title="Play or pause music">
+    ♪
 </button>
-    </p>
-    
-  </div>
-</div>
-
-<!-- FALLING PETALS -->
-
-<div class="petals" id="petals"></div>
-
-<!-- WHITE BUTTERFLIES -->
-
-<div class="butterflies" id="butterflies"></div>
-
-<!-- WEDDING SONG -->
-
-<audio id="weddingMusic" src="wedding.mp3" autoplay loop preload="auto"></audio>
-
-<!-- INVITATION -->
-
-<main id="experience">
-<div class="invitation">
-
-  <!-- CARD 1 -->
-
-  <div class="cw reveal">
-    <section class="card c1">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="ar">
-          بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-        </p>
-
-        <div class="orn">✦ ─ ✦</div>
-
-        <h1 class="couple-calligraphy">Amal Karim</h1>
-        <p class="with">with</p>
-        <h1 class="couple-calligraphy">Neslin Junaid</h1>
-
-        <div class="rule"></div>
-
-        <p class="text">
-          Together with our families, we invite you to celebrate our special day.
-        </p>
-
-        <p class="eyebrow" style="margin-top:24px">
-          Wedding Reception · 2027
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARD 2 -->
-
-  <div class="cw reveal">
-    <section class="card c2">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="eyebrow">With the blessings of Allah</p>
-
-        <div class="orn">✧</div>
-
-        <h2 class="title">Together with our families</h2>
-
-        <p class="text">
-          We, <span class="hl">Mr. K.A. ABDUL JALEEL</span> &amp;
-          <span class="hl">Mrs. MUMINA ABDUL JALEEL</span>,
-          <span class="small">
-            KARIYAMPILLY (H), AIRPORT ROAD, MANJALY, MANNAM P.O., N. PARAVUR
-          </span>
-        </p>
-
-        <div class="rule"></div>
-
-        <p class="text">
-          Cordially with your esteemed presence with family on the auspicious occasion of the
-          <span class="hl2">wedding Reception</span> of our son
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARD 3 -->
-
-  <div class="cw reveal">
-    <section class="card c3">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="eyebrow">The Groom</p>
-
-        <h2 class="script">Amal Karim</h2>
-
-        <p class="small">
-          Grand S/O Late K.M. Abdu &amp; Late Beyumma Abdu, Kariyampilly house, manjaly &amp;
-          Late Moidu and Late Aishu Moidu, Vadakkeveetil House, Edavanakkad
-        </p>
-
-        <div class="orn">✧</div>
-
-        <p class="with">With</p>
-
-        <p class="eyebrow">The Bride</p>
-
-        <h2 class="script alt">Neslin Junaid</h2>
-
-        <p class="small">
-          D/O Mr. Junaid A.P &amp; Mrs. Sajitha Junaid<br>
-          Ayath House, Erumathala P.O, Aluva
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARD 4 -->
-
-  <div class="cw reveal">
-    <section class="card c4">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="eyebrow">Save the Date</p>
-
-        <div class="orn">✧ ─ ✧</div>
-
-        <p class="month">January</p>
-
-        <h2 class="bignum">03</h2>
-
-        <h3 class="title">Sunday · 2027</h3>
-
-        <p class="text hl2">1448 Rajab 25</p>
-
-        <div class="cd" id="cd">
-          <div><b id="cdD">--</b><span>Days</span></div>
-          <div><b id="cdH">--</b><span>Hours</span></div>
-          <div><b id="cdM">--</b><span>Mins</span></div>
-          <div><b id="cdS">--</b><span>Secs</span></div>
-        </div>
-
-        <p class="eyebrow" style="margin-top:22px">
-          INSHA ALLAH
-        </p>
-
-        <div class="btns">
-          <button class="btn" id="btnIcs" type="button">
-            ♡ Add to Calendar
-          </button>
-
-          <a
-            class="btn ghost"
-            target="_blank"
-            rel="noopener"
-            href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wedding%20Reception%20-%20Amal%20%26%20Neslin&amp;dates=20270103T180000/20270103T210000&amp;ctz=Asia/Kolkata&amp;location=Ranganath%20Kalyanamandapam%2C%20N.%20Paravur&amp;details=Wedding%20Reception%20of%20Amal%20Karim%20and%20Neslin%20Junaid.%20Insha%20Allah.">
-            Google Calendar ↗
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARD 5 -->
-
-  <div class="cw reveal">
-    <section class="card c5">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="eyebrow">The Celebration</p>
-
-        <div class="orn">⌖</div>
-
-        <h2 class="title">Ranganath Kalyanamandapam</h2>
-
-        <p class="text hl">N. Paravur</p>
-
-        <div class="rule"></div>
-
-        <div class="btns">
-          <a
-            class="btn"
-            target="_blank"
-            rel="noopener"
-            href="https://www.google.com/maps/search/?api=1&amp;query=Ranganath+Kalyanamandapam+N+Paravur">
-            View Venue on Map ↗
-          </a>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARD 6 -->
-
-  <div class="cw reveal">
-    <section class="card c6">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="eyebrow">The Evening</p>
-
-        <div class="orn">☼</div>
-
-        <h2 class="title">A Beautiful Evening</h2>
-
-        <p class="bignum" style="font-size:clamp(44px,12vw,58px)">
-          6:00 – 9:00
-        </p>
-
-        <p class="month">PM</p>
-
-        <div class="rule"></div>
-
-        <p class="text" style="margin-top:22px">
-          Sunday, <span class="hl">3rd January 2027</span>
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARD 7 -->
-
-  <div class="cw reveal">
-    <section class="card c7">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <p class="eyebrow">Join the Invitation</p>
-
-        <div class="orn">✧</div>
-
-        <h2 class="title">With warm regards</h2>
-
-        <p class="text">
-          <span class="hl">Mohammed Anuf</span><br>
-          <span class="hl">Hiba jabbar</span>
-        </p>
-
-        <div class="rule"></div>
-
-        <p class="text" style="margin-top:20px">
-          Mob:
-          <a class="tel" href="tel:+919846197559">9846197559</a>,
-          <a class="tel" href="tel:+919995985703">9995985703</a>
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <!-- FINAL CARD 8 -->
-
-  <div class="cw reveal">
-    <section class="card c8">
-      <span class="corner tl">❧</span>
-      <span class="corner tr">❧</span>
-      <span class="corner bl">❧</span>
-      <span class="corner br">❧</span>
-
-      <div class="content">
-        <div class="orn">✦ ─ ✦</div>
-
-        <p class="script" style="font-size:clamp(42px,9vw,55px)">
-          Your presence is our blessing
-        </p>
-
-        <h2 class="title" style="margin-top:18px">
-          We look forward to celebrating with you
-        </h2>
-
-        <button
-          class="seal"
-          id="seal"
-          type="button"
-          aria-expanded="false"
-          aria-controls="dua"
-          aria-label="Open the blessing">
-          <span>A&amp;N</span>
-        </button>
-
-        <p class="seal-cap">
-          Tap the seal for a blessing
-        </p>
-
-        <div class="dua" id="dua">
-          <p class="ar">
-            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
-          </p>
-
-          <p class="small" style="margin-top:8px">
-            May Allah bless you both, shower His blessings upon you, and unite you in goodness.
-          </p>
-        </div>
-
-        <div class="rule"></div>
-
-        <p class="eyebrow">
-          Amal Karim &amp; Neslin Junaid · 2027
-        </p>
-
-        <div class="orn">✧</div>
-      </div>
-    </section>
-  </div>
-
-</div>
-</main>
-
-<div class="toast" id="toast"></div>
 
 <script>
-const $ = (s,e=document) => e.querySelector(s);
-const $$ = (s,e=document) => [...e.querySelectorAll(s)];
 
-const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* OPEN INVITATION */
 
-/* =================================
-   AUTOMATIC CURTAIN OPENING
-   PRESERVED
-================================= */
+function openInvitation() {
 
-/* =================================
-   TAP TO OPEN CURTAIN
-================================= */
+    const opening = document.getElementById("opening");
+    const main = document.getElementById("main");
+    const music = document.getElementById("bgMusic");
 
-root.classList.add('locked');
+    opening.classList.add("open");
 
-const curtains = $('#curtains');
-const openButton = $('#openInvitation');
-
-let opened = false;
-
-function openCurtains() {
-  if (opened) return;
-
-  opened = true;
-
-  curtains.classList.add('open');
-
-  setTimeout(() => {
-    curtains.classList.add('done');
-    root.classList.remove('locked');
-  }, 2500);
-
-  sparkBurst(innerWidth / 2, innerHeight / 2, 28);
-}
-
-openButton.addEventListener('click', openCurtains);
-
-/* =================================
-   BIGGER, MORE OPAQUE PETALS
-================================= */
-
-const petalContainer = $('#petals');
-
-if (!reduce) {
-  for (let i=0;i<34;i++) {
-    const petal = document.createElement('div');
-    petal.className = 'petal';
-
-    petal.style.setProperty('--left',Math.random()*100+'%');
-    petal.style.setProperty('--size',(14+Math.random()*12)+'px');
-    petal.style.setProperty('--duration',(13+Math.random()*13)+'s');
-    petal.style.setProperty('--delay',(-Math.random()*26)+'s');
-    petal.style.setProperty('--sway',(Math.random()*180-90)+'px');
-    petal.style.setProperty('--opacity',(.82+Math.random()*.18).toFixed(2));
-
-    petalContainer.appendChild(petal);
-  }
-}
-
-
-/* =================================
-   SMALL WHITE BUTTERFLIES
-================================= */
-
-const butterflyContainer = $('#butterflies');
-
-function makeButterfly() {
-  return `
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <g class="b-wing">
-        <path d="M48 49 C37 23 10 5 7 22 C3 39 22 54 46 55Z"
-          fill="#ffffff" stroke="#e9ddc9" stroke-width="1.3"/>
-        <path d="M48 54 C30 56 18 73 25 84 C35 94 48 73 49 56Z"
-          fill="#fffdf8" stroke="#e9ddc9" stroke-width="1.2"/>
-      </g>
-
-      <g class="b-wing">
-        <g transform="translate(100 0) scale(-1 1)">
-          <path d="M48 49 C37 23 10 5 7 22 C3 39 22 54 46 55Z"
-            fill="#ffffff" stroke="#e9ddc9" stroke-width="1.3"/>
-          <path d="M48 54 C30 56 18 73 25 84 C35 94 48 73 49 56Z"
-            fill="#fffdf8" stroke="#e9ddc9" stroke-width="1.2"/>
-        </g>
-      </g>
-
-      <ellipse cx="50" cy="53" rx="2" ry="13" fill="#c6b28e"/>
-      <path d="M49 42 Q42 29 38 29 M51 42 Q58 29 62 29"
-        stroke="#c6b28e" stroke-width="1" fill="none"/>
-    </svg>
-  `;
-}
-
-if (!reduce) {
-  for (let i=0;i<4;i++) {
-    const butterfly = document.createElement('div');
-    butterfly.className = 'butterfly';
-    butterfly.innerHTML = makeButterfly();
-
-    butterfly.style.setProperty('--size',(23+Math.random()*13)+'px');
-    butterfly.style.setProperty('--top',(12+Math.random()*72)+'vh');
-    butterfly.style.setProperty('--duration',(23+Math.random()*17)+'s');
-    butterfly.style.setProperty('--delay',(-Math.random()*35)+'s');
-
-    butterflyContainer.appendChild(butterfly);
-  }
-}
-
-
-/* =================================
-   SPARKLES
-================================= */
-
-let sparkCount = 0;
-
-function sparkAt(x,y,spread=25) {
-  if (reduce || sparkCount>75) return;
-
-  sparkCount++;
-
-  const spark = document.createElement('div');
-  spark.className = 'sp';
-
-  spark.style.left = (x+(Math.random()-.5)*spread)+'px';
-  spark.style.top = (y+(Math.random()-.5)*spread)+'px';
-  spark.style.setProperty('--size',(8+Math.random()*10)+'px');
-
-  document.body.appendChild(spark);
-
-  setTimeout(() => {
-    spark.remove();
-    sparkCount--;
-  },1550);
-}
-
-function sparkBurst(x,y,count=15) {
-  for (let i=0;i<count;i++) {
-    setTimeout(() => sparkAt(x,y,85),i*22);
-  }
-}
-
-
-/* =================================
-   SCROLL CARD REVEAL
-================================= */
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
-      }
-    });
-  },{
-    threshold:.12,
-    rootMargin:'0px 0px -8% 0px'
-  });
-
-  $$('.reveal').forEach(card => observer.observe(card));
-} else {
-  $$('.reveal').forEach(card => card.classList.add('in'));
-}
-
-
-/* =================================
-   CARD TILT
-================================= */
-
-if (
-  matchMedia('(hover:hover) and (pointer:fine)').matches &&
-  !reduce
-) {
-  $$('.cw').forEach(wrapper => {
-    const card = $('.card',wrapper);
-
-    wrapper.addEventListener('pointermove',e => {
-      const rect = card.getBoundingClientRect();
-      const px = (e.clientX-rect.left)/rect.width;
-      const py = (e.clientY-rect.top)/rect.height;
-
-      card.style.setProperty('--ry',((px-.5)*5)+'deg');
-      card.style.setProperty('--rx',((.5-py)*5)+'deg');
-      card.style.setProperty('--mx',(px*100)+'%');
-      card.style.setProperty('--my',(py*100)+'%');
+    music.play().then(() => {
+        document.getElementById("musicBtn").innerHTML = "♫";
+    }).catch(() => {
+        document.getElementById("musicBtn").innerHTML = "♪";
     });
 
-    wrapper.addEventListener('pointerleave',() => {
-      card.style.setProperty('--rx','0deg');
-      card.style.setProperty('--ry','0deg');
-    });
-  });
+    setTimeout(() => {
+        main.classList.add("show");
+    }, 1000);
+
+    setTimeout(() => {
+        opening.classList.add("hide");
+    }, 2700);
+
 }
 
+/* MUSIC CONTROL */
 
-/* =================================
-   TOUCH SPARKLES
-================================= */
+function toggleMusic() {
 
-document.addEventListener('pointerdown',e => {
-  if (!opened || e.target.closest('a,button')) return;
-  sparkBurst(e.clientX,e.clientY,10);
-});
+    const music = document.getElementById("bgMusic");
+    const button = document.getElementById("musicBtn");
 
+    if (music.paused) {
 
-/* =================================
-   WAX SEAL BLESSING
-================================= */
+        music.play().then(() => {
+            button.innerHTML = "♫";
+        }).catch(() => {
+            button.innerHTML = "♪";
+        });
 
-const seal = $('#seal');
-const dua = $('#dua');
+    } else {
 
-seal.addEventListener('click',() => {
-  const open = !seal.classList.contains('open');
+        music.pause();
+        button.innerHTML = "♪";
 
-  seal.classList.toggle('open',open);
-  dua.classList.toggle('show',open);
-  seal.setAttribute('aria-expanded',String(open));
+    }
 
-  if (open) {
-    const rect = seal.getBoundingClientRect();
-    sparkBurst(rect.left+rect.width/2,rect.top+rect.height/2,24);
-  }
-});
-
-
-/* =================================
-   COUNTDOWN
-================================= */
-
-const target = new Date('2027-01-03T18:00:00+05:30').getTime();
-
-const cdEls = {
-  D:$('#cdD'),
-  H:$('#cdH'),
-  M:$('#cdM'),
-  S:$('#cdS')
-};
-
-function setCd(el,value) {
-  const formatted = String(value).padStart(2,'0');
-
-  if (el.textContent!==formatted) {
-    el.textContent = formatted;
-    el.classList.add('pop');
-
-    setTimeout(() => el.classList.remove('pop'),220);
-  }
 }
+
+/* COUNTDOWN */
+
+const weddingDate = new Date("January 3, 2027 18:00:00").getTime();
 
 function updateCountdown() {
-  let distance = target-Date.now();
 
-  if (distance<=0) {
-    $('#cd').innerHTML = `
-      <p class="text hl" style="grid-column:1/-1">
-        The celebration is here ✦
-      </p>
-    `;
-    return false;
-  }
+    const now = new Date().getTime();
+    const difference = weddingDate - now;
 
-  const days = Math.floor(distance/86400000);
-  distance -= days*86400000;
+    if (difference <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(id => {
+            document.getElementById(id).innerHTML = "00";
+        });
+        return;
+    }
 
-  const hours = Math.floor(distance/3600000);
-  distance -= hours*3600000;
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
 
-  const minutes = Math.floor(distance/60000);
-  distance -= minutes*60000;
+    document.getElementById("days").innerHTML = String(days).padStart(2, "0");
+    document.getElementById("hours").innerHTML = String(hours).padStart(2, "0");
+    document.getElementById("minutes").innerHTML = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").innerHTML = String(seconds).padStart(2, "0");
 
-  const seconds = Math.floor(distance/1000);
-
-  setCd(cdEls.D,days);
-  setCd(cdEls.H,hours);
-  setCd(cdEls.M,minutes);
-  setCd(cdEls.S,seconds);
-
-  return true;
 }
 
-if (updateCountdown()) {
-  const countdownInterval = setInterval(() => {
-    if (!updateCountdown()) clearInterval(countdownInterval);
-  },1000);
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* FLOATING GOLD PARTICLES */
+
+const particleContainer = document.getElementById("particles");
+
+function createParticle() {
+
+    const particle = document.createElement("div");
+
+    const symbols = ["✧", "✦", "❋", "·", "✥"];
+
+    particle.className = "particle";
+    particle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    particle.style.left = Math.random() * 100 + "vw";
+    particle.style.fontSize = (Math.random() * 15 + 8) + "px";
+    particle.style.animationDuration = (Math.random() * 7 + 7) + "s";
+
+    particleContainer.appendChild(particle);
+
+    setTimeout(() => {
+        particle.remove();
+    }, 15000);
+
 }
 
+setInterval(createParticle, 400);
 
-/* =================================
-   CALENDAR DOWNLOAD
-================================= */
+/* SCROLL REVEAL */
 
-$('#btnIcs').addEventListener('click',() => {
-  const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+const observer = new IntersectionObserver((entries) => {
 
-  const ics = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Amal and Neslin//Wedding Reception//EN',
-    'CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT',
-    'UID:amal-neslin-reception-2027@invitation',
-    'DTSTAMP:'+stamp,
-    'DTSTART:20270103T123000Z',
-    'DTEND:20270103T153000Z',
-    'SUMMARY:Wedding Reception - Amal Karim & Neslin Junaid',
-    'LOCATION:Ranganath Kalyanamandapam\\, N. Paravur',
-    'DESCRIPTION:Wedding Reception of Amal Karim and Neslin Junaid. Insha Allah.',
-    'BEGIN:VALARM',
-    'TRIGGER:-P1D',
-    'ACTION:DISPLAY',
-    'DESCRIPTION:Wedding Reception tomorrow',
-    'END:VALARM',
-    'END:VEVENT',
-    'END:VCALENDAR'
-  ].join('\r\n');
+    entries.forEach(entry => {
 
-  const url = URL.createObjectURL(
-    new Blob([ics],{type:'text/calendar;charset=utf-8'})
-  );
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
 
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'Amal-and-Neslin-Wedding.ics';
+    });
 
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url),1500);
+}, {
+    threshold: 0.15
 });
 
-
-/* =================================
-   AUTOMATIC WEDDING MUSIC
-================================= */
-
-const music = $('#weddingMusic');
-music.volume = .8;
-
-async function startMusic() {
-  try {
-    await music.play();
-  } catch (error) {
-    // Audible autoplay may be blocked by the visitor's browser.
-  }
-}
-
-/* Attempt immediately when the page loads */
-
-startMusic();
-
-window.addEventListener('load',() => {
-  startMusic();
-},{once:true});
-
-/* Retry on the first natural interaction if autoplay was blocked */
-
-function unlockMusic() {
-  if (music.paused) startMusic();
-
-  document.removeEventListener('pointerdown',unlockMusic);
-  document.removeEventListener('keydown',unlockMusic);
-  document.removeEventListener('touchstart',unlockMusic);
-}
-
-document.addEventListener('pointerdown',unlockMusic);
-document.addEventListener('keydown',unlockMusic);
-document.addEventListener('touchstart',unlockMusic,{passive:true});
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
 
 </script>
 

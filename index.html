@@ -355,6 +355,18 @@ body::after{
   .petal,.petal i,.wl,.wr,.seal{animation:none}
   .reveal{transition:none}
 }
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  
+}
+
+button:focus,
+button:active {
+  outline: none;
+  box-shadow: none;
+}
 </style>
 </head>
 
@@ -966,59 +978,53 @@ $('#btnIcs').addEventListener('click', () => {
    MUSIC
 ========================================================= */
 /* =========================================================
-   MUSIC — AUTOPLAY + FALLBACK
+   MUSIC — AUTOPLAY WITH SMART FALLBACK
 ========================================================= */
 
-const music = $('#weddingMusic');
-const musicBtn = $('#musicButton');
-const toastEl = $('#toast');
+const music = document.getElementById('weddingMusic');
+const musicBtn = document.getElementById('musicButton');
 
 music.volume = 0.8;
 
-async function startMusic(){
-  try {
-    await music.play();
-    musicBtn.classList.add('playing');
-    musicBtn.textContent = '♫';
-  } catch(error) {
-    console.log('Autoplay blocked by browser');
-  }
+async function startMusic() {
+    try {
+        await music.play();
+        musicBtn.classList.add('playing');
+        musicBtn.setAttribute('aria-label', 'Pause music');
+    } catch (error) {
+        console.log('Browser requires user interaction for music');
+    }
 }
 
-// Attempt automatic playback immediately
-document.addEventListener('DOMContentLoaded', () => {
-  startMusic();
-});
+// Attempt autoplay immediately
+startMusic();
 
-// Retry when the page finishes loading
-window.addEventListener('load', () => {
-  startMusic();
-});
+// Retry after the page loads
+window.addEventListener('load', startMusic, { once: true });
 
-// If autoplay is blocked, start on the first interaction.
-// Do not toggle music off when the music button is clicked.
-function unlockMusic(e){
-  if (e.target.closest('#musicButton')) return;
+// Start music on the first genuine interaction.
+// The automatic curtain animation does not count as interaction.
+function unlockMusic() {
+    if (music.paused) {
+        startMusic();
+    }
 
-  if (music.paused) {
-    startMusic();
-  }
-
-  document.removeEventListener('pointerdown', unlockMusic);
-  document.removeEventListener('keydown', unlockMusic);
+    document.removeEventListener('pointerdown', unlockMusic);
+    document.removeEventListener('keydown', unlockMusic);
 }
 
 document.addEventListener('pointerdown', unlockMusic);
 document.addEventListener('keydown', unlockMusic);
 
-// Music button: manual pause/play
+// Music button: play or pause
 musicBtn.addEventListener('click', async () => {
-  if (music.paused) {
-    await startMusic();
-  } else {
-    music.pause();
-    musicBtn.classList.remove('playing');
-  }
+    if (music.paused) {
+        await startMusic();
+    } else {
+        music.pause();
+        musicBtn.classList.remove('playing');
+        musicBtn.setAttribute('aria-label', 'Play music');
+    }
 });
 </script>
 </body>

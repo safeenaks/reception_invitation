@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Italianno&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&family=Italianno&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -772,6 +772,71 @@ footer p {
     }
 }
 
+/* VISIBLE, DELICATE FALLING PETALS */
+#petals {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.petal {
+    position: absolute;
+    top: -28px;
+    width: 10px;
+    height: 16px;
+    border-radius: 85% 12% 80% 18%;
+    background: linear-gradient(145deg, #f8d9d8 0%, #dfa5a8 58%, #c98289 100%);
+    box-shadow: 0 1px 5px #b9788033;
+    opacity: 0;
+    transform-origin: center;
+    translate: 0 calc(var(--petal-scroll, 0px) * .12);
+    animation: petalDrift var(--fall-time, 14s) linear forwards;
+}
+
+.petal::after {
+    content: "";
+    position: absolute;
+    left: 48%;
+    top: 3px;
+    width: 1px;
+    height: 10px;
+    background: #fff0e8aa;
+    transform: rotate(-12deg);
+}
+
+@keyframes petalDrift {
+    0% { transform: translate3d(0,-25px,0) rotate(0deg); opacity: 0; }
+    12% { opacity: .78; }
+    78% { opacity: .62; }
+    100% { transform: translate3d(var(--drift, 45px),110vh,0) rotate(300deg); opacity: 0; }
+}
+
+.venue-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.venue-link:focus-visible {
+    outline: 2px solid var(--deep-gold);
+    outline-offset: 5px;
+}
+
+.venue-directions {
+    display: inline-block;
+    margin-top: 16px;
+    padding-top: 9px;
+    border-top: 1px solid #d9c394;
+    color: #9a7438;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.venue-directions span { font-size: 14px; margin-left: 4px; }
+
 /* REVEAL EFFECT */
 
 .reveal {
@@ -1373,6 +1438,197 @@ body { font-size:18px; letter-spacing:.15px; }
   .mini-name { font-size:clamp(45px,12vw,58px); }
 }
 
+
+/* CENTERED CARDS WITH INDIVIDUAL SCROLL REVEALS */
+.invite-grid {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  max-width:100% !important;
+  gap:30px !important;
+  margin:42px auto 0 !important;
+}
+.invite-grid > .mini-card,
+.invite-grid > .invite-hosts,
+.invite-grid > .invite-blessing {
+  grid-column:auto !important;
+  width:min(100%,340px) !important;
+  max-width:340px !important;
+  min-height:0;
+  margin:0 auto !important;
+}
+.invite-grid > .mini-ampersand {
+  margin:-14px auto !important;
+  line-height:1;
+}
+.event-box {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  width:100% !important;
+  max-width:100% !important;
+  gap:26px !important;
+  margin:38px auto 0 !important;
+}
+.event-item {
+  width:min(100%,310px) !important;
+  max-width:310px !important;
+  min-height:0 !important;
+  margin:0 auto !important;
+  padding:25px 20px !important;
+}
+.countdown {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center !important;
+  gap:16px !important;
+  margin:28px auto 0;
+}
+.count-box { width:clamp(76px,18vw,105px); }
+.contact-card {
+  width:min(100%,310px) !important;
+  max-width:310px !important;
+  margin:38px auto 0 !important;
+}
+/* Each card enters separately as it reaches the viewport */
+.reveal {
+  opacity:0;
+  transform:translate3d(0,48px,0) scale(.94) rotateX(5deg);
+  transform-origin:center center;
+  filter:blur(3px);
+  transition:opacity .85s ease, transform .95s cubic-bezier(.2,.75,.2,1), filter .85s ease;
+  will-change:opacity,transform,filter;
+}
+.reveal.active {
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1) rotateX(0);
+  filter:blur(0);
+}
+.mini-card, .event-item, .count-box, .contact-card {
+  animation:cardFloat 6s ease-in-out infinite;
+  transition:transform .5s ease, box-shadow .5s ease, border-color .5s ease;
+}
+.mini-card:nth-child(even), .event-item:nth-child(even), .count-box:nth-child(even) {
+  animation-delay:-2.5s;
+}
+@keyframes cardFloat {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -4px; }
+}
+.mini-card:hover, .event-item:hover, .contact-card:hover {
+  transform:translateY(-7px) scale(1.025) !important;
+  box-shadow:0 18px 38px #72572a22,0 0 0 3px #d9c49a25;
+}
+@media(max-width:620px) {
+  .invite-grid { gap:24px !important; }
+  .event-box { gap:20px !important; }
+  .countdown { gap:9px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mini-card,.event-item,.count-box,.contact-card { animation:none !important; }
+  .reveal { filter:none; transform:none; }
+}
+
+
+
+/* GRAND REVEAL — polished motion for the opening and hero */
+#opening { perspective: 1200px; }
+.opening-glow {
+  width:min(76vw,680px); height:min(76vw,680px);
+  background:radial-gradient(circle,#fffef4 0%,#f8eac8 38%,#e8d4a8 62%,transparent 72%);
+  animation:openingGlowBreathe 6s ease-in-out infinite;
+}
+@keyframes openingGlowBreathe {
+  0%,100% { transform:scale(.92); opacity:.62; }
+  50% { transform:scale(1.12); opacity:.95; }
+}
+.opening-frame {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  animation:frameArrive 1.25s cubic-bezier(.2,.75,.2,1) both, frameFloat 7s ease-in-out 1.25s infinite;
+  box-shadow:0 18px 55px #8d6b3422, inset 0 0 45px #fff8e8;
+}
+.opening-frame::before {
+  content:""; position:absolute; inset:12px; pointer-events:none; z-index:-1;
+  border:1px solid #c5a66c88;
+  clip-path:inset(0 round 2px);
+}
+.opening-frame::after {
+  content:""; position:absolute; top:-45%; left:-75%; width:42%; height:190%;
+  transform:rotate(22deg); pointer-events:none;
+  background:linear-gradient(90deg,transparent,#fffdf0a8,transparent);
+  animation:frameSheen 7s ease-in-out 1.5s infinite;
+}
+@keyframes frameArrive {
+  from { opacity:0; transform:translateY(28px) scale(.94); filter:blur(8px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes frameFloat { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-5px) } }
+@keyframes frameSheen { 0%,55%{left:-75%;opacity:0} 65%{opacity:.8} 100%{left:140%;opacity:0} }
+.opening-ornament { animation:ornamentPulse 3.8s ease-in-out infinite; text-shadow:0 0 16px #d9bd7a55; }
+@keyframes ornamentPulse { 0%,100%{opacity:.72;transform:scale(.98)} 50%{opacity:1;transform:scale(1.06)} }
+.bismillah { animation:softRise 1s .25s both; }
+.opening-small { animation:softRise 1s .48s both; }
+.opening-names {
+  position:relative;
+  text-shadow:0 4px 22px #c6a35a38;
+  animation:nameReveal 1.45s .68s cubic-bezier(.16,1,.3,1) both, nameGlow 5s 2.2s ease-in-out infinite;
+}
+.opening-date { animation:softRise 1s 1.15s both; }
+.join-btn { animation:softRise 1s 1.4s both, buttonGlow 3s 2.4s infinite; }
+@keyframes softRise { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
+@keyframes nameReveal {
+  0% { opacity:0; transform:translateY(24px) scale(.96); filter:blur(7px); letter-spacing:3px; }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); letter-spacing:0; }
+}
+@keyframes nameGlow { 0%,100%{filter:drop-shadow(0 2px 5px #b18a4c20)} 50%{filter:drop-shadow(0 3px 15px #d9bd7a88)} }
+.hero { isolation:isolate; }
+.hero::before, .hero::after {
+  content:"✧"; position:absolute; z-index:-1; color:#c4a66c;
+  font-size:clamp(22px,4vw,42px); opacity:.45; pointer-events:none;
+  text-shadow:0 0 18px #d7bd8055;
+}
+.hero::before { top:19%; left:12%; animation:starDrift 8s ease-in-out infinite; }
+.hero::after { right:13%; bottom:18%; animation:starDrift 9s ease-in-out -2s infinite reverse; }
+@keyframes starDrift { 0%,100%{transform:translate3d(0,0,0) rotate(0) scale(.85);opacity:.25} 50%{transform:translate3d(9px,-15px,0) rotate(45deg) scale(1.2);opacity:.8} }
+.hero-content { position:relative; }
+.hero-bismillah, .hero-small, .hero-description, .hero-date { animation:softRise .9s both; }
+.hero-bismillah { animation-delay:.1s; }
+.hero-small { animation-delay:.35s; }
+.hero-names {
+  animation:nameReveal 1.5s .55s both, nameGlow 5s 2.2s ease-in-out infinite;
+  text-shadow:0 5px 25px #c9a95e35;
+}
+.hero-description { animation-delay:1s; }
+.hero-date { animation-delay:1.2s; }
+.gold-line { animation:lineBloom 1.2s .85s both; transform-origin:center; }
+@keyframes lineBloom { from{transform:scaleX(.15);opacity:0} to{transform:scaleX(1);opacity:1} }
+/* A few delicate starbursts are created when the invitation opens. */
+.reveal-star {
+  position:fixed; z-index:2100; pointer-events:none; color:#b18a4c;
+  text-shadow:0 0 12px #f2dfad,0 0 24px #d6b87888;
+  animation:revealStar 1.35s ease-out forwards;
+}
+@keyframes revealStar {
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.15) rotate(0)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) scale(1.55) rotate(100deg)}
+}
+@media(max-width:620px) {
+  .opening-frame { padding:34px 15px; }
+  .hero::before { left:5%; top:13%; }
+  .hero::after { right:6%; bottom:12%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .opening-frame,.opening-glow,.opening-ornament,.opening-names,.hero-names,
+  .hero-bismillah,.hero-small,.hero-description,.hero-date,.gold-line { animation:none !important; }
+}
+
 </style>
 </head>
 
@@ -1424,6 +1680,7 @@ body { font-size:18px; letter-spacing:.15px; }
 </div>
 
 <div id="particles"></div>
+<div id="petals" aria-hidden="true"></div>
 <div id="ambient-glow" aria-hidden="true"></div>
 
 <!-- MAIN WEBSITE -->
@@ -1472,26 +1729,26 @@ body { font-size:18px; letter-spacing:.15px; }
     <!-- INVITATION -->
 
     <section class="invitation-section" id="invitation">
-        <div class="section-inner reveal">
+        <div class="section-inner">
 
             <p class="section-label">With the blessings of Allah</p>
             <h2 class="section-title">The Invitation</h2>
             <div class="gold-line"></div>
 
             <div class="invite-grid">
-                <article class="mini-card invite-intro">
+                <article class="mini-card invite-intro reveal">
                     <span class="mini-icon">۞</span>
                     <p class="mini-kicker">In the name of Allah</p>
                     <p class="mini-copy">"IN THE NAME OF ALLAH THE MOST GRACIOUS, MOST MERCIFUL"</p>
                 </article>
 
-                <article class="mini-card invite-hosts">
+                <article class="mini-card invite-hosts reveal">
                     <p class="mini-kicker">Together with their families</p>
                     <h3 class="invite-heading">Mr. K.A. Abdul Jaleel<br>&amp; Mrs. Mumina Abdul Jaleel</h3>
                     <p class="address">Kariyampilly House, Airport Road, Manjaly,<br>Mannam P.O., North Paravur</p>
                 </article>
 
-                <article class="mini-card invite-groom">
+                <article class="mini-card invite-groom reveal">
                     <p class="mini-kicker">Request the pleasure of your company<br>at the wedding reception of their beloved son</p>
                     <h2 class="mini-name gold-text">Amal Karim</h2>
                     <p class="grandparents">Grandson of<br>Late K.M. Abdu &amp; Late Beyumma Abdu<br>Kariyampilly House, Manjaly<br><br>Late Moidu &amp; Late Aishu Moidu<br>Vadakkeveetil House, Edavanakkad</p>
@@ -1499,13 +1756,13 @@ body { font-size:18px; letter-spacing:.15px; }
 
                 <div class="mini-ampersand" aria-hidden="true">&amp;</div>
 
-                <article class="mini-card invite-bride">
+                <article class="mini-card invite-bride reveal">
                     <p class="mini-kicker">And</p>
                     <h2 class="mini-name gold-text">Neslin Junaid</h2>
                     <p class="grandparents">Daughter of<br>Mr. Junaid A.P &amp; Mrs. Sajitha Junaid<br>Ayath House, Erumathala P.O., Aluva</p>
                 </article>
 
-                <article class="mini-card invite-blessing">
+                <article class="mini-card invite-blessing reveal">
                     <span class="mini-icon">✧</span>
                     <p class="mini-copy">Your esteemed presence with family will make this celebration truly memorable.</p>
                     <p class="mini-kicker">Insha Allah · With duas</p>
@@ -1517,7 +1774,7 @@ body { font-size:18px; letter-spacing:.15px; }
     <!-- RECEPTION -->
 
     <section class="event-section" id="event">
-        <div class="section-inner reveal">
+        <div class="section-inner">
 
             <p class="section-label">Please save the date</p>
             <h2 class="section-title">The Reception</h2>
@@ -1529,7 +1786,7 @@ body { font-size:18px; letter-spacing:.15px; }
 
             <div class="event-box">
 
-                <div class="event-item">
+                <div class="event-item reveal">
                     <div class="event-icon">✧</div>
                     <p class="event-heading">DATE</p>
                     <p class="event-value">
@@ -1541,7 +1798,7 @@ body { font-size:18px; letter-spacing:.15px; }
                     </p>
                 </div>
 
-                <div class="event-item">
+                <div class="event-item reveal">
                     <div class="event-icon">◷</div>
                     <p class="event-heading">TIME</p>
                     <p class="event-value">
@@ -1551,7 +1808,9 @@ body { font-size:18px; letter-spacing:.15px; }
                     </p>
                 </div>
 
-                <div class="event-item">
+                <a class="event-item venue-link reveal" id="venue"
+                   href="https://www.google.com/maps/dir/?api=1&destination=Ranganath+Kalyanamandapam%2C+North+Paravur%2C+Kerala%2C+India"
+                   target="_blank" rel="noopener noreferrer" aria-label="Get directions to Ranganath Kalyanamandapam">
                     <div class="event-icon">⌖</div>
                     <p class="event-heading">VENUE</p>
                     <p class="event-value">
@@ -1559,7 +1818,8 @@ body { font-size:18px; letter-spacing:.15px; }
                         Kalyanamandapam<br>
                         North Paravur
                     </p>
-                </div>
+                    <span class="venue-directions">VIEW LOCATION <span aria-hidden="true">↗</span></span>
+                </a>
 
             </div>
 
@@ -1571,22 +1831,22 @@ body { font-size:18px; letter-spacing:.15px; }
 
             <div class="countdown">
 
-                <div class="count-box">
+                <div class="count-box reveal">
                     <div class="count-number" id="days">00</div>
                     <div class="count-label">DAYS</div>
                 </div>
 
-                <div class="count-box">
+                <div class="count-box reveal">
                     <div class="count-number" id="hours">00</div>
                     <div class="count-label">HOURS</div>
                 </div>
 
-                <div class="count-box">
+                <div class="count-box reveal">
                     <div class="count-number" id="minutes">00</div>
                     <div class="count-label">MINUTES</div>
                 </div>
 
-                <div class="count-box">
+                <div class="count-box reveal">
                     <div class="count-number" id="seconds">00</div>
                     <div class="count-label">SECONDS</div>
                 </div>
@@ -1599,13 +1859,13 @@ body { font-size:18px; letter-spacing:.15px; }
     <!-- CONTACT -->
 
     <section class="contact-section" id="contact">
-        <div class="section-inner reveal">
+        <div class="section-inner">
 
             <p class="section-label">For further details</p>
             <h2 class="section-title">With Love</h2>
             <div class="gold-line"></div>
 
-            <div class="contact-card">
+            <div class="contact-card reveal">
                 <h3 class="contact-names">
                     Mohammed Anuf<br>
                     Hiba Jabbar
@@ -1646,6 +1906,29 @@ body { font-size:18px; letter-spacing:.15px; }
 
 /* OPEN INVITATION */
 
+
+function createOpeningStarbursts() {
+    const symbols = ["✧", "✦", "⋆"];
+    const points = [
+        ["13vw", "22vh"], ["84vw", "24vh"], ["17vw", "76vh"],
+        ["88vw", "72vh"], ["50vw", "12vh"], ["50vw", "88vh"]
+    ];
+    points.forEach(([x, y], index) => {
+        setTimeout(() => {
+            const star = document.createElement("span");
+            star.className = "reveal-star";
+            star.textContent = symbols[index % symbols.length];
+            star.style.left = x;
+            star.style.top = y;
+            star.style.fontSize = (13 + Math.random() * 13) + "px";
+            star.style.setProperty("--sx", (Math.random() * 44 - 22) + "px");
+            star.style.setProperty("--sy", (Math.random() * -48 - 8) + "px");
+            document.body.appendChild(star);
+            star.addEventListener("animationend", () => star.remove(), { once:true });
+        }, index * 130);
+    });
+}
+
 function openInvitation() {
 
     const opening = document.getElementById("opening");
@@ -1653,6 +1936,7 @@ function openInvitation() {
     const music = document.getElementById("bgMusic");
 
     opening.classList.add("open");
+    createOpeningStarbursts();
 
     music.play().then(() => {
         document.getElementById("musicBtn").innerHTML = "♫";
@@ -1733,7 +2017,7 @@ function createParticle() {
 
     const particle = document.createElement("div");
 
-    const symbols = ["✧", "✦", "❋", "·", "✥"];
+    const symbols = ["✧", "·", "✦"];
 
     particle.className = "particle";
     particle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
@@ -1750,7 +2034,30 @@ function createParticle() {
 
 }
 
-setInterval(createParticle, 400);
+setInterval(createParticle, 1500);
+
+/* A FEW VISIBLE PETALS, WITH A GENTLE RESPONSE TO SCROLLING */
+const petalContainer = document.getElementById("petals");
+function createPetal() {
+    if (document.hidden || petalContainer.childElementCount >= 4) return;
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = (4 + Math.random() * 92) + "vw";
+    petal.style.setProperty("--fall-time", (13 + Math.random() * 5) + "s");
+    petal.style.setProperty("--drift", (Math.random() * 110 - 55) + "px");
+    const size = 8 + Math.random() * 5;
+    petal.style.width = size + "px";
+    petal.style.height = (size * 1.55) + "px";
+    petalContainer.appendChild(petal);
+    petal.addEventListener("animationend", () => petal.remove(), { once: true });
+}
+createPetal();
+setTimeout(createPetal, 900);
+setInterval(createPetal, 3200);
+window.addEventListener("scroll", () => {
+    petalContainer.style.setProperty("--petal-scroll", (window.scrollY % 45) + "px");
+}, { passive: true });
+
 
 /* SCROLL REVEAL */
 
@@ -1766,7 +2073,8 @@ const observer = new IntersectionObserver((entries) => {
     });
 
 }, {
-    threshold: 0.15
+    threshold: 0.12,
+    rootMargin: "0px 0px -45px 0px"
 });
 
 document.querySelectorAll(".reveal").forEach(element => {

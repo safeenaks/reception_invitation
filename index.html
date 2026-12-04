@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2c4a33">
+<meta name="theme-color" content="#fffdf9">
 <title>Amal Karim &amp; Neslin Junaid | Wedding Reception</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,26 +12,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
 
 <style>
-/* =========================================================
-   VINTAGE GARDEN WEDDING INVITATION
-   Put your garden picture next to this file as  bg.jpg
-   (optional music: wedding.mp3)
-========================================================= */
 :root{
-  --gold:#e8c872;
-  --rose:#f2a7b0;
-  --peach:#f7b985;
-  --lilac:#cdb6ee;
-  --mint:#a8dfb7;
-  --cream:#f6edd5;
+  --gold:#c5a979;
+  --rose:#c98f9d;
+  --peach:#d9aa8d;
+  --lilac:#aa9bc9;
+  --mint:#a0b8aa;
+  --cream:#554e49;
 
-  --f-script:'Pinyon Script','Great Vibes',cursive;
-  --f-head:'Cinzel','Playfair Display',serif;
-  --f-body:'IM Fell English','Cormorant Garamond',Georgia,serif;
+  --f-script:'Pinyon Script',cursive;
+  --f-head:'Cinzel',serif;
+  --f-body:'IM Fell English',Georgia,serif;
   --f-ar:'Amiri','Traditional Arabic',serif;
 
-  --lw:30px;      /* lace thickness */
-  --k:1;          /* butterfly size multiplier */
+  --lw:30px;
+  --k:1;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -42,88 +38,174 @@ body{
   color:var(--cream);
   min-height:100vh;
   overflow-x:hidden;
-  background:#3e6b35;
+  background:#d4971e;
   -webkit-tap-highlight-color:transparent;
 }
 
-/* garden background (your bg.jpg, with a green fallback) */
+/* PLAIN IVORY WHITE BACKGROUND */
 body::before{
   content:"";
-  position:fixed;inset:0;z-index:-2;
-  background:
-    linear-gradient(rgba(245,240,229,.06),rgba(25,45,25,.16)),
-    url("bg.jpg") center/cover no-repeat,
-    radial-gradient(circle at 50% 38%,#f6f5d2 0,transparent 28%),
-    radial-gradient(ellipse at 18% 18%,#86ad58,transparent 55%),
-    radial-gradient(ellipse at 82% 28%,#5f9047,transparent 55%),
-    linear-gradient(#a9c56c,#3f6c36 60%,#2c5230);
-}
-body::after{
-  content:"";
-  position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at center,transparent 55%,rgba(15,35,18,.38));
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(
+    135deg,
+    #d2a1a1 0%,
+    #ecc679 48%,
+    #ae8339 100%
+  );
 }
 
-/* =========================================================
-   WHITE CLOTH CURTAINS
-========================================================= */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(
+    ellipse at center,
+    transparent 48%,
+    rgba(205,190,165,.10) 100%
+  );
+}
+
+/* WHITE CLOTH CURTAINS */
 .curtains{
-  position:fixed;inset:0;z-index:100;
-  overflow:hidden;cursor:pointer;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  overflow:hidden;
+  cursor:pointer;
 }
 .curtains.done{display:none}
 
 .rod{
-  position:absolute;top:0;left:0;right:0;height:14px;z-index:5;
-  background:linear-gradient(#f6e4ab,#b98f45 55%,#ecd391);
-  box-shadow:0 3px 9px rgba(0,0,0,.28);
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:14px;
+  z-index:5;
+  background:linear-gradient(#f8edda,#c9ad7a 55%,#f1dfbd);
+  box-shadow:0 3px 9px rgba(80,65,45,.15);
   transition:opacity .6s ease 1.5s;
 }
+
 .panel{
-  position:absolute;top:0;bottom:0;width:50.6%;z-index:2;
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50.6%;
+  z-index:2;
   will-change:transform;
   background:
-    linear-gradient(180deg,rgba(255,255,255,0) 72%,rgba(176,166,134,.32)),
-    repeating-linear-gradient(90deg,
-      #fffefb 0,#f4f0e5 11px,#e4dccb 21px,#faf7ef 33px,#ffffff 46px);
-  box-shadow:inset 0 0 40px rgba(120,110,80,.18);
+    linear-gradient(180deg,rgba(255,255,255,0) 72%,rgba(190,178,154,.22)),
+    repeating-linear-gradient(
+      90deg,
+      #fffefb 0,
+      #f4f0e8 11px,
+      #e9e1d4 21px,
+      #faf7f0 33px,
+      #ffffff 46px
+    );
+  box-shadow:inset 0 0 40px rgba(120,110,80,.12);
   transition:transform 2.2s cubic-bezier(.76,0,.2,1);
 }
-.panel.l{left:0;transform-origin:left center;border-right:3px solid rgba(214,185,110,.85)}
-.panel.r{right:0;transform-origin:right center;border-left:3px solid rgba(214,185,110,.85)}
-.panel::before{                       /* curtain rings */
-  content:"";position:absolute;left:0;right:0;top:0;height:30px;
+
+.panel.l{
+  left:0;
+  transform-origin:left center;
+  border-right:3px solid rgba(210,184,135,.75);
+}
+.panel.r{
+  right:0;
+  transform-origin:right center;
+  border-left:3px solid rgba(210,184,135,.75);
+}
+
+.panel::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:30px;
   background:
     radial-gradient(circle at 50% 14px,transparent 5px,#d8bd78 5.5px 7.5px,transparent 8px) 0 0/34px 30px repeat-x;
 }
-.panel::after{                        /* soft folds of light */
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(90deg,rgba(0,0,0,.07),transparent 30%,rgba(255,255,255,.35) 60%,transparent 85%,rgba(0,0,0,.08));
+
+.panel::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    rgba(0,0,0,.035),
+    transparent 30%,
+    rgba(255,255,255,.45) 60%,
+    transparent 85%,
+    rgba(0,0,0,.04)
+  );
 }
+
 .curtains.open .panel.l{transform:scaleX(.1)}
 .curtains.open .panel.r{transform:scaleX(.1)}
 .curtains.open .rod{opacity:0}
 
 .curtain-msg{
-  position:absolute;inset:0;z-index:6;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;color:#385a3c;padding:0 20px;
+  position:absolute;
+  inset:0;
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#675b50;
+  padding:0 20px;
   transition:opacity .45s ease;
 }
-.curtains.open .curtain-msg{opacity:0}
-.curtain-msg .ar{font-family:var(--f-ar);font-size:clamp(26px,6vw,38px);color:#a47d2c;line-height:1.7}
-.curtain-msg .en{font-size:15px;letter-spacing:.18em;text-transform:uppercase;font-family:var(--f-head);margin-top:2px}
-.curtain-msg .nm{font-family:var(--f-script);font-size:clamp(58px,15vw,100px);line-height:1.1;margin:14px 0 4px;color:#2c4a33}
-.curtain-msg .sub{font-style:italic;font-size:18px;color:#6a5a3b}
 
-/* =========================================================
-   CARDS WITH REAL LACE EDGES
-========================================================= */
-#experience{padding:70px 14px 130px}
-.invitation{
-  width:100%;max-width:900px;margin:auto;
-  display:flex;flex-direction:column;align-items:center;gap:72px;
+.curtains.open .curtain-msg{opacity:0}
+.curtain-msg .ar{
+  font-family:var(--f-ar);
+  font-size:clamp(26px,6vw,38px);
+  color:#b28e59;
+  line-height:1.7;
 }
+.curtain-msg .en{
+  font-size:15px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-family:var(--f-head);
+  margin-top:2px;
+}
+.curtain-msg .nm{
+  font-family:var(--f-script);
+  font-size:clamp(58px,15vw,100px);
+  line-height:1.1;
+  margin:14px 0 4px;
+  color:#8e7075;
+}
+.curtain-msg .sub{
+  font-style:italic;
+  font-size:18px;
+  color:#8b7869;
+}
+
+/* INVITATION CARDS */
+#experience{padding:70px 14px 130px}
+
+.invitation{
+  width:100%;
+  max-width:900px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:72px;
+}
+
 .cw{width:min(620px,92vw);perspective:1000px}
 
 .reveal{
@@ -134,9 +216,11 @@ body::after{
 .reveal:nth-child(even){transform:translate3d(60px,30px,0) rotate(2deg)}
 .reveal.in{opacity:1;transform:none}
 
+/* LIGHT PASTEL CARDS */
 .card{
   position:relative;
-  border-style:solid;border-color:transparent;
+  border-style:solid;
+  border-color:transparent;
   border-width:var(--lw);
   border-image-source:var(--lace);
   border-image-slice:30;
@@ -147,167 +231,228 @@ body::after{
   text-align:center;
 
   background:
-    radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.13),transparent 60%),
-    var(--pat),
+    radial-gradient(120% 70% at 50% 0%,rgba(255,255,255,.85),transparent 60%),
     linear-gradient(150deg,var(--c1),var(--c2));
-  background-size:100% 100%,80px 80px,100% 100%;
+  background-size:100% 100%,100% 100%;
   background-clip:padding-box;
 
-  filter:drop-shadow(0 12px 16px rgba(10,25,12,.38));
+  filter:drop-shadow(0 12px 16px rgba(90,75,60,.13));
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .25s ease-out;
 }
-.card::before{                         /* gold keyline */
-  content:"";position:absolute;inset:11px;pointer-events:none;
-  border:1px solid rgba(232,200,114,.55);
-  outline:1px solid rgba(232,200,114,.22);outline-offset:4px;
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:11px;
+  pointer-events:none;
+  border:1px solid rgba(190,158,111,.48);
+  outline:1px solid rgba(190,158,111,.20);
+  outline-offset:4px;
 }
-.card::after{                          /* glare that follows the pointer */
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.14),transparent 52%);
+
+.card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.5),transparent 52%);
 }
+
 .content{position:relative;z-index:1}
 
-/* each card: its own green + highlight colours */
-.c1{--c1:#2f4d35;--c2:#1f3826;--accent:var(--gold);--accent2:var(--rose)}
-.c2{--c1:#4d5e31;--c2:#33421f;--accent:var(--peach);--accent2:var(--gold)}
-.c3{--c1:#2f5446;--c2:#1f3b31;--accent:var(--gold);--accent2:var(--rose)}
-.c4{--c1:#36512f;--c2:#223620;--accent:var(--gold);--accent2:var(--rose)}
-.c5{--c1:#56673b;--c2:#3a4a27;--accent:var(--lilac);--accent2:var(--gold)}
-.c6{--c1:#2b4b3b;--c2:#1b3329;--accent:var(--peach);--accent2:var(--mint)}
-.c7{--c1:#455a30;--c2:#2d3d1f;--accent:var(--mint);--accent2:var(--gold)}
-.c8{--c1:#2f4d35;--c2:#1f3826;--accent:var(--gold);--accent2:var(--rose)}
+/* EACH CARD HAS A DIFFERENT SOFT PASTEL SHADE */
+.c1{--c1:#fffdf8;--c2:#f6eee4;--accent:#ad8d58;--accent2:#bb8791}
+.c2{--c1:#fffafb;--c2:#f5e9eb;--accent:#ad7f87;--accent2:#bd9b70}
+.c3{--c1:#fffdfb;--c2:#f0ebf6;--accent:#9b87b6;--accent2:#bd8796}
+.c4{--c1:#fffdf8;--c2:#f7eee0;--accent:#ad8b59;--accent2:#bd8c96}
+.c5{--c1:#fbfdfb;--c2:#eaf1ec;--accent:#849e90;--accent2:#b08e70}
+.c6{--c1:#fcfdff;--c2:#edf0f6;--accent:#8996b4;--accent2:#bc929a}
+.c7{--c1:#fffafb;--c2:#f5e9ed;--accent:#b18491;--accent2:#a18db2}
+.c8{--c1:#fffdf8;--c2:#f5eee2;--accent:#ad8d58;--accent2:#bb8791}
 
-/* =========================================================
-   TYPOGRAPHY
-========================================================= */
+/* TYPOGRAPHY */
 .eyebrow{
-  font-family:var(--f-head);font-size:12.5px;letter-spacing:.3em;
-  text-transform:uppercase;color:var(--accent);
+  font-family:var(--f-head);
+  font-size:12.5px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--accent);
 }
-.orn{color:var(--accent2);font-size:22px;letter-spacing:.5em;margin:14px 0 14px .5em}
+
+.orn{
+  color:var(--accent2);
+  font-size:22px;
+  letter-spacing:.5em;
+  margin:14px 0 14px .5em;
+}
+
 .rule{
-  position:relative;height:1px;width:62%;margin:18px auto;
+  position:relative;
+  height:1px;
+  width:62%;
+  margin:18px auto;
   background:linear-gradient(90deg,transparent,var(--accent),transparent);
 }
+
 .rule::after{
-  content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);
-  font-size:9px;color:var(--accent2);background:transparent;padding:0 8px;
-  text-shadow:0 0 0 var(--c1);
+  content:"◆";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-52%);
+  font-size:9px;
+  color:var(--accent2);
+  background:transparent;
+  padding:0 8px;
 }
+
 .title{
-  font-family:var(--f-body);font-style:italic;font-weight:400;
-  font-size:clamp(25px,6vw,33px);color:var(--cream);margin:10px 0;line-height:1.25;
+  font-family:var(--f-body);
+  font-style:italic;
+  font-weight:400;
+  font-size:clamp(25px,6vw,33px);
+  color:#514943;
+  margin:10px 0;
+  line-height:1.25;
 }
-.text{font-size:19px;line-height:1.7;color:var(--cream)}
-.small{font-size:16.5px;line-height:1.65;font-style:italic;color:rgba(246,237,213,.92)}
+
+.text{font-size:19px;line-height:1.7;color:#554d47}
+.small{font-size:16.5px;line-height:1.65;font-style:italic;color:#81756d}
 .hl{color:var(--accent2);letter-spacing:.02em}
 .hl2{color:var(--accent)}
+
 .script{
-  font-family:var(--f-script);font-weight:400;line-height:1.15;
-  font-size:clamp(48px,12vw,70px);color:var(--accent);margin:8px 0;
+  font-family:var(--f-script);
+  font-weight:400;
+  line-height:1.15;
+  font-size:clamp(48px,12vw,70px);
+  color:var(--accent);
+  margin:8px 0;
 }
 .script.alt{color:var(--accent2)}
-.with{font-family:var(--f-script);font-size:36px;color:var(--cream);margin:2px 0;opacity:.95}
+.with{font-family:var(--f-script);font-size:36px;color:#8d7d70;margin:2px 0;opacity:.95}
 .ar{font-family:var(--f-ar);font-size:clamp(24px,5.5vw,30px);color:var(--accent);line-height:1.8}
 .month{font-family:var(--f-head);letter-spacing:.42em;text-transform:uppercase;color:var(--accent2);font-size:19px;margin-top:8px;padding-left:.42em}
 .bignum{font-family:var(--f-head);font-weight:600;font-size:clamp(64px,17vw,94px);color:var(--accent);line-height:1;margin:8px 0}
 
-/* countdown */
+/* COUNTDOWN */
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:20px auto 4px}
 .cd div{
-  padding:10px 4px 8px;background:rgba(255,255,255,.07);
-  border:1px solid rgba(242,167,176,.55);
+  padding:10px 4px 8px;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(190,158,111,.38);
 }
-.cd b{display:block;font-family:var(--f-head);font-weight:600;font-size:26px;color:var(--accent2);transition:transform .25s}
+.cd b{
+  display:block;
+  font-family:var(--f-head);
+  font-weight:600;
+  font-size:26px;
+  color:var(--accent2);
+  transition:transform .25s;
+}
 .cd b.pop{transform:scale(1.18)}
-.cd span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);opacity:.9}
+.cd span{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#766b62;opacity:.9}
 
-/* buttons */
+/* BUTTONS */
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+
 .btn{
-  position:relative;overflow:hidden;display:inline-block;cursor:pointer;
-  padding:12px 22px;font-family:var(--f-head);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;
-  color:#29452f;background:var(--cream);border:1px solid var(--gold);border-radius:2px;text-decoration:none;
-  box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .25s,box-shadow .25s;
+  position:relative;
+  overflow:hidden;
+  display:inline-block;
+  cursor:pointer;
+  padding:12px 22px;
+  font-family:var(--f-head);
+  font-size:12.5px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#68594d;
+  background:#fffdf8;
+  border:1px solid #c9ad80;
+  border-radius:2px;
+  text-decoration:none;
+  box-shadow:0 4px 10px rgba(90,75,60,.10);
+  transition:transform .25s,box-shadow .25s;
 }
-.btn.ghost{background:transparent;color:var(--cream)}
+
+.btn.ghost{background:transparent;color:#76665c;border-color:#c9ad80}
+
 .btn::after{
-  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);
-  transform:skewX(-20deg);transition:left .6s;
+  content:"";
+  position:absolute;
+  top:0;
+  left:-70%;
+  width:45%;
+  height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);
+  transform:skewX(-20deg);
+  transition:left .6s;
 }
-.btn:hover{transform:translateY(-3px);box-shadow:0 9px 18px rgba(0,0,0,.32)}
+
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 18px rgba(90,75,60,.16)}
 .btn:hover::after{left:130%}
 .btn:active{transform:translateY(0) scale(.97)}
 
 .tel{color:var(--accent2);text-decoration:none;border-bottom:1px dashed currentColor;padding-bottom:1px}
 .tel:hover{color:var(--accent)}
 
-/* wax seal */
+/* WAX SEAL */
 .seal{
-  width:96px;height:96px;margin:18px auto 8px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;
-  font-family:var(--f-script);font-size:36px;color:#5a4310;
-  background:radial-gradient(circle at 35% 28%,#fbe9ae,#cba54f 55%,#8f6c28);
-  box-shadow:0 7px 16px rgba(0,0,0,.4),inset 0 0 0 5px rgba(255,255,255,.14),inset 0 0 0 7px rgba(90,67,16,.35);
+  width:96px;
+  height:96px;
+  margin:18px auto 8px;
+  border-radius:50%;
+  border:none;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-family:var(--f-script);
+  font-size:36px;
+  color:#70572e;
+  background:radial-gradient(circle at 35% 28%,#fff1cb,#d9bd82 55%,#b18e53);
+  box-shadow:0 7px 16px rgba(90,75,60,.18),inset 0 0 0 5px rgba(255,255,255,.28),inset 0 0 0 7px rgba(120,88,40,.22);
   animation:sealPulse 2.4s ease-in-out infinite;
   transition:transform .5s cubic-bezier(.3,1.5,.5,1);
 }
 .seal.open{animation:none;transform:scale(.82) rotate(-14deg)}
 @keyframes sealPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
 .seal-cap{font-size:15px;font-style:italic;color:var(--accent2)}
 .dua{max-height:0;opacity:0;overflow:hidden;transition:max-height .9s ease,opacity .9s ease,margin .9s}
 .dua.show{max-height:360px;opacity:1;margin-top:18px}
 
-/* =========================================================
-   PETALS
-========================================================= */
-.petal{
-  position:fixed;top:-50px;z-index:30;pointer-events:none;will-change:transform;
-  animation:fall linear forwards;
-}
-.petal i{
-  display:block;
-  width:100%;
-  height:100%;
-  background:none;
-  box-shadow:none;
-  animation:tumble var(--tt,4s) ease-in-out infinite alternate;
-}
-
-.petal i svg{
-  width:100%;
-  height:100%;
-  overflow:visible;
-  filter:drop-shadow(0 2px 3px rgba(60,30,30,.15));
-}
-.petal.burst{animation:none;top:0}
-@keyframes fall{from{transform:translate3d(0,-8vh,0)}to{transform:translate3d(var(--dx,60px),112vh,0)}}
-@keyframes tumble{
-  from{transform:rotate(0) rotateX(0) rotateY(0)}
-  to{transform:rotate(160deg) rotateX(70deg) rotateY(40deg)}
-}
-
-/* =========================================================
-   BUTTERFLIES + SPARKLES
-========================================================= */
+/* BUTTERFLIES AND SPARKLES */
 .bf{
-  position:fixed;left:0;top:0;z-index:40;pointer-events:none;
-  width:calc(var(--b) * var(--k));height:calc(var(--b) * var(--k));
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:40;
+  pointer-events:none;
+  width:calc(var(--b) * var(--k));
+  height:calc(var(--b) * var(--k));
   margin:calc(var(--b) * var(--k) / -2) 0 0 calc(var(--b) * var(--k) / -2);
-  opacity:0;transition:opacity 1s ease;will-change:transform;
+  opacity:0;
+  transition:opacity 1s ease;
+  will-change:transform;
 }
 .bf.on{opacity:1}
-.bf svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.bf svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(100,80,70,.12))}
 .wl,.wr{
-  transform-box:view-box;transform-origin:50px 50px;
+  transform-box:view-box;
+  transform-origin:50px 50px;
   animation:flap var(--fl,.22s) ease-in-out infinite alternate;
 }
 @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.18)}}
 
 .sp{
-  position:fixed;z-index:39;pointer-events:none;width:0;height:0;
-  font-size:var(--z,12px);color:var(--c,#fff);
+  position:fixed;
+  z-index:39;
+  pointer-events:none;
+  width:0;
+  height:0;
+  font-size:var(--z,12px);
+  color:var(--c,#fff);
   text-shadow:0 0 6px var(--c,#fff),0 0 13px rgba(255,255,255,.75);
   animation:spark 1.2s ease-out forwards;
 }
@@ -318,27 +463,45 @@ body::after{
   100%{opacity:0;transform:translateY(24px) scale(.1) rotate(180deg)}
 }
 
-/* =========================================================
-   MUSIC + TOAST
-========================================================= */
+/* MUSIC */
 .music-button{
-  position:fixed;z-index:60;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
-  width:54px;height:54px;border-radius:50%;cursor:pointer;
-  border:1px solid var(--gold);background:rgba(246,237,213,.92);color:#2f4d35;font-size:23px;
-  box-shadow:0 5px 18px rgba(20,35,15,.35);
+  position:fixed;
+  z-index:60;
+  right:18px;
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  cursor:pointer;
+  border:1px solid #c9ad80;
+  background:rgba(255,253,248,.95);
+  color:#9a7b58;
+  font-size:23px;
+  box-shadow:0 5px 18px rgba(90,75,60,.16);
 }
 .music-button.playing{animation:spin 5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
 .toast{
-  position:fixed;z-index:70;left:50%;bottom:90px;transform:translate(-50%,20px);
-  background:rgba(34,54,32,.94);color:var(--cream);padding:10px 18px;font-size:15px;border:1px solid var(--gold);
-  opacity:0;pointer-events:none;transition:.4s;max-width:88vw;text-align:center;
+  position:fixed;
+  z-index:70;
+  left:50%;
+  bottom:90px;
+  transform:translate(-50%,20px);
+  background:rgba(105,88,78,.95);
+  color:#fffaf2;
+  padding:10px 18px;
+  font-size:15px;
+  border:1px solid #d5bd93;
+  opacity:0;
+  pointer-events:none;
+  transition:.4s;
+  max-width:88vw;
+  text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* =========================================================
-   MOBILE
-========================================================= */
+/* MOBILE */
 @media(max-width:640px){
   :root{--lw:22px;--k:.78}
   #experience{padding:50px 8px 110px}
@@ -351,28 +514,24 @@ body::after{
   .eyebrow{font-size:11.5px;letter-spacing:.24em}
   .btn{padding:11px 16px;font-size:11.5px}
 }
+
 @media(prefers-reduced-motion:reduce){
-  .petal,.petal i,.wl,.wr,.seal{animation:none}
+  .wl,.wr,.seal{animation:none}
   .reveal{transition:none}
 }
-button {
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-  
-}
 
-button:focus,
-button:active {
-  outline: none;
-  box-shadow: none;
+button{
+  -webkit-appearance:none;
+  appearance:none;
+  -webkit-tap-highlight-color:transparent;
 }
+button:focus,button:active{outline:none}
 </style>
 </head>
 
 <body>
 
-<!-- WHITE CLOTH CURTAINS (the invitation is already waiting behind them) -->
+<!-- AUTOMATICALLY OPENING WHITE CURTAINS -->
 <div class="curtains" id="curtains" aria-label="Tap to open">
   <div class="rod"></div>
   <div class="panel l"></div>
@@ -380,7 +539,7 @@ button:active {
   <div class="curtain-msg">
     <p class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
     <p class="en">In the Name of Allah · The Most Gracious, Most Merciful</p>
-    <p class="nm">Amal Karim &amp; Neslin Junaid </p>
+    <p class="nm">Amal Karim &amp; Neslin Junaid</p>
     <p class="sub">A Celebration of Love</p>
   </div>
 </div>
@@ -392,7 +551,7 @@ button:active {
   <div class="cw">
     <section class="card c1"><div class="content">
       <p class="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
-      <div class="orn">✦ ❀ ✦</div>
+      <div class="orn">✦ ─ ✦</div>
 
       <h1 class="script">Amal Karim</h1>
       <p class="with">with</p>
@@ -401,7 +560,6 @@ button:active {
       <div class="rule"></div>
 
       <p class="text">Together with our families, we invite you to celebrate our special day.</p>
-
       <p class="eyebrow" style="margin-top:22px">Wedding Reception · 2027</p>
     </div></section>
   </div>
@@ -438,7 +596,7 @@ button:active {
         Late Moidu and Late Aishu Moidu, Vadakkeveetil House, Edavanakkad
       </p>
 
-      <div class="orn">❀</div>
+      <div class="orn">✧</div>
       <p class="with">With</p>
 
       <p class="eyebrow" style="color:var(--accent2)">The Bride</p>
@@ -454,7 +612,7 @@ button:active {
   <div class="cw reveal">
     <section class="card c4"><div class="content">
       <p class="eyebrow">Save the Date</p>
-      <div class="orn">✧ ❀ ✧</div>
+      <div class="orn">✧ ─ ✧</div>
 
       <p class="month">January</p>
       <h2 class="bignum">03</h2>
@@ -517,7 +675,7 @@ button:active {
   <div class="cw reveal">
     <section class="card c7"><div class="content">
       <p class="eyebrow">Join the Invitation</p>
-      <div class="orn">❀</div>
+      <div class="orn">✧</div>
 
       <h2 class="title">With warm regards</h2>
 
@@ -536,7 +694,7 @@ button:active {
   <!-- FINAL CARD -->
   <div class="cw reveal">
     <section class="card c8"><div class="content">
-      <div class="orn">✦ ❀ ✦</div>
+      <div class="orn">✦ ─ ✦</div>
 
       <p class="script" style="font-size:clamp(38px,9vw,50px)">Your presence is our blessing</p>
 
@@ -552,7 +710,7 @@ button:active {
 
       <div class="rule"></div>
       <p class="eyebrow">Amal Karim &amp; Neslin Junaid · 2027</p>
-      <div class="orn">❧</div>
+      <div class="orn">✧</div>
     </div></section>
   </div>
 
@@ -560,44 +718,39 @@ button:active {
 </main>
 
 <button class="music-button" id="musicButton" type="button" title="Play or pause music" aria-label="Play or pause music">♫</button>
-<audio id="weddingMusic"
-       src="wedding.mp3"
-       autoplay
-       loop
-       preload="auto">
-</audio>
+
+<audio id="weddingMusic" src="wedding.mp3" autoplay loop preload="auto"></audio>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const root = document.documentElement;
 root.classList.add('locked');
 
-const $  = (s, e = document) => e.querySelector(s);
-const $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isSmall = () => innerWidth < 640;
+const $ = (s,e=document) => e.querySelector(s);
+const $$ = (s,e=document) => [...e.querySelectorAll(s)];
 
-/* =========================================================
-   GENERATED ARTWORK: lace border + card wallpaper
-========================================================= */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* LACE BORDER ARTWORK */
 (function buildArt(){
-  // eyelet holes: [x, y, radius]
   const holes = [
     [45,17,3.4],[37,20,1.3],[53,20,1.3],[45,25,1.2],
     [17,45,3.4],[20,37,1.3],[20,53,1.3],[25,45,1.2],
     [73,45,3.4],[70,37,1.3],[70,53,1.3],[65,45,1.2],
     [45,73,3.4],[37,70,1.3],[53,70,1.3],[45,65,1.2]
   ];
+
   [[15,15],[75,15],[15,75],[75,75]].forEach(([x,y]) => {
     holes.push([x,y,3.6],[x,y-7,1.3],[x,y+7,1.3],[x-7,y,1.3],[x+7,y,1.3]);
   });
 
   const shapes =
-    'M30 30L30 10Q45 -6 60 10L60 30Z' +            // top scallop
-    'M30 30L10 30Q-6 45 10 60L30 60Z' +            // left scallop
-    'M60 30L80 30Q96 45 80 60L60 60Z' +            // right scallop
-    'M30 60L30 80Q45 96 60 80L60 60Z' +            // bottom scallop
-    'M30 30L30 10C26 2 14 0 7 7C0 14 2 26 10 30Z' +      // corners
+    'M30 30L30 10Q45 -6 60 10L60 30Z' +
+    'M30 30L10 30Q-6 45 10 60L30 60Z' +
+    'M60 30L80 30Q96 45 80 60L60 60Z' +
+    'M30 60L30 80Q45 96 60 80L60 60Z' +
+    'M30 30L30 10C26 2 14 0 7 7C0 14 2 26 10 30Z' +
     'M60 30L60 10C64 2 76 0 83 7C90 14 88 26 80 30Z' +
     'M30 60L30 80C26 88 14 90 7 83C0 76 2 64 10 60Z' +
     'M60 60L60 80C64 88 76 90 83 83C90 76 88 64 80 60Z';
@@ -613,419 +766,464 @@ const isSmall = () => innerWidth < 640;
     holes.map(h => `<circle cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="#000"/>`).join('') +
     '</mask></defs><g mask="url(#m)"><path d="' + shapes + '" fill="#f8f1df"/></g>' + stitch + '</svg>';
 
-  const patSVG =
-    '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">' +
-    '<g fill="none" stroke="#f1e3b3" stroke-opacity=".13" stroke-width="1">' +
-    '<path d="M40 8C48 20 48 28 40 36C32 28 32 20 40 8Z"/><path d="M40 72C48 60 48 52 40 44C32 52 32 60 40 72Z"/>' +
-    '<path d="M8 40C20 32 28 32 36 40C28 48 20 48 8 40Z"/><path d="M72 40C60 32 52 32 44 40C52 48 60 48 72 40Z"/>' +
-    '<circle cx="40" cy="40" r="3"/></g>' +
-    '<g fill="#f1e3b3" fill-opacity=".1"><circle cx="0" cy="0" r="2.5"/><circle cx="80" cy="0" r="2.5"/><circle cx="0" cy="80" r="2.5"/><circle cx="80" cy="80" r="2.5"/></g></svg>';
-
-  root.style.setProperty('--lace', `url("data:image/svg+xml,${encodeURIComponent(laceSVG)}")`);
-  root.style.setProperty('--pat',  `url("data:image/svg+xml,${encodeURIComponent(patSVG)}")`);
+  root.style.setProperty('--lace',`url("data:image/svg+xml,${encodeURIComponent(laceSVG)}")`);
 })();
 
-/* =========================================================
-   SPARKLES
-========================================================= */
-const SPC = ['#ffffff','#fff0b8','#ffd3df','#e6d8ff'];
+/* SPARKLES */
+const SPC = ['#ffffff','#fff0d1','#f5dce2','#e8e0f5'];
 let sparkN = 0;
-function sparkAt(x, y, spread = 14, color){
-  if (sparkN > 110) return;
+
+function sparkAt(x,y,spread=14,color){
+  if(sparkN>110)return;
   sparkN++;
-  const s = document.createElement('div');
-  s.className = 'sp';
-  s.style.left = (x + (Math.random() - .5) * spread) + 'px';
-  s.style.top  = (y + (Math.random() - .5) * spread) + 'px';
-  s.style.setProperty('--c', color || SPC[Math.random() * SPC.length | 0]);
-  s.style.setProperty('--z', (8 + Math.random() * 10) + 'px');
+
+  const s=document.createElement('div');
+  s.className='sp';
+  s.style.left=(x+(Math.random()-.5)*spread)+'px';
+  s.style.top=(y+(Math.random()-.5)*spread)+'px';
+  s.style.setProperty('--c',color||SPC[Math.random()*SPC.length|0]);
+  s.style.setProperty('--z',(8+Math.random()*10)+'px');
+
   document.body.appendChild(s);
-  setTimeout(() => { s.remove(); sparkN--; }, 1250);
-}
-function sparkBurst(x, y, n = 14){
-  for (let i = 0; i < n; i++) sparkAt(x, y, 70);
-}
 
-/* =========================================================
-   PETALS (soft, semi-opaque, small + big)
-========================================================= */
-const PETALS = [['#ffd9e0','#f4a6b8'],['#fff7f2','#f9d3d6'],['#ffe2cc','#f7b48e'],['#eadcf7','#c9aee6'],['#ffd0d8','#e98ba3']];
-
-function makePetal(size){
-  const w = document.createElement('div');
-  w.className = 'petal';
-
-  w.style.width = size + 'px';
-  w.style.height = size + 'px';
-
-  const i = document.createElement('i');
-
-  const c = PETALS[Math.random() * PETALS.length | 0];
-
-  i.style.setProperty('--op', (.65 + Math.random() * .3).toFixed(2));
-  i.style.setProperty('--tt', (2.5 + Math.random() * 3).toFixed(1) + 's');
-
-  i.innerHTML = `
-    <svg viewBox="0 0 40 40">
-      <g fill="${c[0]}" stroke="${c[1]}" stroke-width=".7">
-        <ellipse cx="20" cy="10" rx="7" ry="10"/>
-        <ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(72 20 20)"/>
-        <ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(144 20 20)"/>
-        <ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(216 20 20)"/>
-        <ellipse cx="20" cy="10" rx="7" ry="10" transform="rotate(288 20 20)"/>
-      </g>
-      <circle cx="20" cy="20" r="4" fill="#e9c66d"/>
-      <circle cx="18.5" cy="18.5" r="1.2" fill="#fff4c8"/>
-    </svg>
-  `;
-
-  w.appendChild(i);
-  return w;
+  setTimeout(()=>{
+    s.remove();
+    sparkN--;
+  },1250);
 }
 
-function dropPetal(){
-  if ($$('.petal:not(.burst)').length > 26) return;
-  const size = 14 + Math.random() * (Math.random() < .25 ? 30 : 14);   // mostly little, some big
-  const w = makePetal(size);
-  w.style.left = Math.random() * 100 + 'vw';
-  w.style.animationDuration = (9 + Math.random() * 8) + 's';
-  w.style.setProperty('--dx', (-90 + Math.random() * 200) + 'px');
-  w.addEventListener('animationend', e => { if (e.target === w) w.remove(); });
-  document.body.appendChild(w);
+function sparkBurst(x,y,n=14){
+  for(let i=0;i<n;i++)sparkAt(x,y,70);
 }
 
-function petalBurst(x, y, n = 12){
-  for (let i = 0; i < n; i++){
-    const el = makePetal(10 + Math.random() * 18);
-    el.classList.add('burst');
-    el.style.left = x + 'px';
-    el.style.top  = y + 'px';
-    document.body.appendChild(el);
-    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130;
-    const dx = Math.cos(a) * d, dy = Math.sin(a) * d - 40;
-    const r = (Math.random() - .5) * 540;
-    el.animate([
-      { transform:'translate(-50%,-50%) translate(0,0) rotate(0deg) scale(.4)', opacity:0 },
-      { transform:`translate(-50%,-50%) translate(${dx*.6}px,${dy*.6}px) rotate(${r/2}deg) scale(1)`, opacity:.95, offset:.35 },
-      { transform:`translate(-50%,-50%) translate(${dx}px,${dy+170}px) rotate(${r}deg) scale(.9)`, opacity:0 }
-    ], { duration:1600 + Math.random() * 900, easing:'cubic-bezier(.2,.7,.3,1)' })
-      .onfinish = () => el.remove();
-  }
-}
-
-if (!reduce){
-  for (let i = 0; i < 5; i++) setTimeout(dropPetal, i * 350);
-  setInterval(() => { if (!document.hidden) dropPetal(); }, isSmall() ? 1100 : 700);
-}
-
-/* =========================================================
-   BUTTERFLIES (match the garden: amber, blush white, lilac)
-========================================================= */
-const PAL = [
-  { w1:'#ffe0a8', w2:'#f28b2f', edge:'#5b3416', spot:'#fff7e4', spark:'#ffd9a0', size:72 },
-  { w1:'#ffffff', w2:'#f7c8d6', edge:'#bf8199', spot:'#ffffff', spark:'#ffffff', size:58 },
-  { w1:'#f3e8ff', w2:'#b793e8', edge:'#6a4a9c', spot:'#ffffff', spark:'#e6d8ff', size:64 }
+/* BUTTERFLIES */
+const PAL=[
+  {w1:'#fff0d8',w2:'#d7b58b',edge:'#9b8063',spot:'#ffffff',spark:'#f4dfbd',size:72},
+  {w1:'#ffffff',w2:'#e9bdc9',edge:'#b88796',spot:'#ffffff',spark:'#f8e8ed',size:58},
+  {w1:'#f3edff',w2:'#c2b0df',edge:'#8e7aa9',spot:'#ffffff',spark:'#e6dcf5',size:64}
 ];
 
-function butterflySVG(id, p){
+function butterflySVG(id,p){
   const wing =
-    `<path d="M48 47C40 24 16 4 7 14C-1 25 9 45 30 52C38 54 44 52 48 50Z" fill="url(#u${id})" stroke="${p.edge}" stroke-width="1.4" stroke-linejoin="round"/>` +
-    `<path d="M48 53C36 54 22 60 20 74C19 87 35 90 42 78C46 70 48 61 48 53Z" fill="url(#u${id})" stroke="${p.edge}" stroke-width="1.4" stroke-linejoin="round"/>` +
-    `<path d="M47 48L16 16M47 49L10 30M47 50L22 46M46 54L28 70M46 56L36 80" stroke="${p.edge}" stroke-opacity=".35" stroke-width=".8" fill="none"/>` +
+    `<path d="M48 47C40 24 16 4 7 14C-1 25 9 45 30 52C38 54 44 52 48 50Z" fill="url(#u${id})" stroke="${p.edge}" stroke-width="1.4" stroke-linejoin="round"/>`+
+    `<path d="M48 53C36 54 22 60 20 74C19 87 35 90 42 78C46 70 48 61 48 53Z" fill="url(#u${id})" stroke="${p.edge}" stroke-width="1.4" stroke-linejoin="round"/>`+
+    `<path d="M47 48L16 16M47 49L10 30M47 50L22 46M46 54L28 70M46 56L36 80" stroke="${p.edge}" stroke-opacity=".35" stroke-width=".8" fill="none"/>`+
     `<circle cx="16" cy="22" r="3" fill="${p.spot}" fill-opacity=".85"/><circle cx="12" cy="31" r="2.2" fill="${p.spot}" fill-opacity=".85"/><circle cx="28" cy="82" r="2.4" fill="${p.spot}" fill-opacity=".8"/>`;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>` +
-    `<radialGradient id="u${id}" cx="100%" cy="70%" r="115%"><stop offset="0" stop-color="${p.w2}"/><stop offset="1" stop-color="${p.w1}"/></radialGradient></defs>` +
-    `<g class="wl">${wing}</g>` +
-    `<g class="wr"><g transform="translate(100 0) scale(-1 1)">${wing}</g></g>` +
-    `<ellipse cx="50" cy="54" rx="2.3" ry="13" fill="${p.edge}"/><circle cx="50" cy="39" r="3" fill="${p.edge}"/>` +
+
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs>`+
+    `<radialGradient id="u${id}" cx="100%" cy="70%" r="115%"><stop offset="0" stop-color="${p.w2}"/><stop offset="1" stop-color="${p.w1}"/></radialGradient></defs>`+
+    `<g class="wl">${wing}</g>`+
+    `<g class="wr"><g transform="translate(100 0) scale(-1 1)">${wing}</g></g>`+
+    `<ellipse cx="50" cy="54" rx="2.3" ry="13" fill="${p.edge}"/><circle cx="50" cy="39" r="3" fill="${p.edge}"/>`+
     `<path d="M49 37C46 29 41 25 37 25M51 37C54 29 59 25 63 25" stroke="${p.edge}" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`;
 }
 
-const flies = reduce ? [] : PAL.map((p, i) => {
-  const el = document.createElement('div');
-  el.className = 'bf';
-  el.style.setProperty('--b', p.size + 'px');
-  el.innerHTML = butterflySVG(i, p);
-  $$('.wl,.wr', el).forEach(w => w.style.animationDelay = (-Math.random() * .2) + 's');
+const flies=reduce?[]:PAL.map((p,i)=>{
+  const el=document.createElement('div');
+  el.className='bf';
+  el.style.setProperty('--b',p.size+'px');
+  el.innerHTML=butterflySVG(i,p);
+
+  $$('.wl,.wr',el).forEach(w=>{
+    w.style.animationDelay=(-Math.random()*.2)+'s';
+  });
+
   document.body.appendChild(el);
-  return {
-    el, spark:p.spark, on:false,
-    x:-120, y:innerHeight * (.2 + .3 * i), vx:0, vy:0, h:0, fl:.22, acc:0,
-    ph:Math.random() * 6.28,
-    ax:34 + Math.random() * 46, ay:28 + Math.random() * 40,
-    f1:.7 + Math.random() * .5, f2:.6 + Math.random() * .5
+
+  return{
+    el,spark:p.spark,on:false,
+    x:-120,y:innerHeight*(.2+.3*i),vx:0,vy:0,h:0,fl:.22,acc:0,
+    ph:Math.random()*6.28,
+    ax:34+Math.random()*46,
+    ay:28+Math.random()*40,
+    f1:.7+Math.random()*.5,
+    f2:.6+Math.random()*.5
   };
 });
 
-const cards = $$('.card');
-let active = cards[0];
+const cards=$$('.card');
+let active=cards[0];
+
 function pickActive(){
-  const mid = innerHeight / 2;
-  let best = 1e9;
-  cards.forEach(c => {
-    const r = c.getBoundingClientRect();
-    const d = Math.abs(r.top + r.height / 2 - mid);
-    if (d < best){ best = d; active = c; }
+  const mid=innerHeight/2;
+  let best=1e9;
+
+  cards.forEach(c=>{
+    const r=c.getBoundingClientRect();
+    const d=Math.abs(r.top+r.height/2-mid);
+    if(d<best){
+      best=d;
+      active=c;
+    }
   });
 }
-let tick = false;
-addEventListener('scroll', () => {
-  if (tick) return;
-  tick = true;
-  requestAnimationFrame(() => { pickActive(); tick = false; });
-}, { passive:true });
+
+let tick=false;
+
+addEventListener('scroll',()=>{
+  if(tick)return;
+  tick=true;
+
+  requestAnimationFrame(()=>{
+    pickActive();
+    tick=false;
+  });
+},{passive:true});
+
 pickActive();
 
-function anchor(i, t, W, H){
-  let x, y;
-  if (i === 2){                         // third butterfly roams the whole screen
-    x = W * (.5 + .36 * Math.sin(t * .21));
-    y = H * (.48 + .30 * Math.cos(t * .15));
-  } else {                              // the other two keep the current card company
-    const r = active.getBoundingClientRect();
-    if (i === 0){ x = r.right - 12; y = r.top - 4; }
-    else        { x = r.left + 12;  y = r.bottom + 2; }
+function anchor(i,t,W,H){
+  let x,y;
+
+  if(i===2){
+    x=W*(.5+.36*Math.sin(t*.21));
+    y=H*(.48+.30*Math.cos(t*.15));
+  }else{
+    const r=active.getBoundingClientRect();
+
+    if(i===0){
+      x=r.right-12;
+      y=r.top-4;
+    }else{
+      x=r.left+12;
+      y=r.bottom+2;
+    }
   }
-  return { x:Math.min(W - 34, Math.max(34, x)), y:Math.min(H - 50, Math.max(54, y)) };
+
+  return{
+    x:Math.min(W-34,Math.max(34,x)),
+    y:Math.min(H-50,Math.max(54,y))
+  };
 }
 
-let override = null;
-let last = performance.now();
-const T0 = last;
+let override=null;
+let last=performance.now();
+const T0=last;
 
 function frame(now){
-  const dt = Math.min(.05, (now - last) / 1000);
-  last = now;
-  const t = (now - T0) / 1000;
-  const W = innerWidth, H = innerHeight;
+  const dt=Math.min(.05,(now-last)/1000);
+  last=now;
 
-  flies.forEach((f, i) => {
-    let tx, ty;
-    if (override && now < override.until){
-      tx = override.x + Math.cos(i * 2.1 + t) * 38;
-      ty = override.y + Math.sin(i * 2.1 + t) * 38;
-    } else {
-      const a = anchor(i, t, W, H);
-      tx = a.x; ty = a.y;
+  const t=(now-T0)/1000;
+  const W=innerWidth,H=innerHeight;
+
+  flies.forEach((f,i)=>{
+    let tx,ty;
+
+    if(override&&now<override.until){
+      tx=override.x+Math.cos(i*2.1+t)*38;
+      ty=override.y+Math.sin(i*2.1+t)*38;
+    }else{
+      const a=anchor(i,t,W,H);
+      tx=a.x;
+      ty=a.y;
     }
-    // lazy looping wander around the target
-    tx += Math.sin(t * f.f1 + f.ph) * f.ax + Math.sin(t * f.f1 * 2.3 + f.ph * 1.7) * f.ax * .3;
-    ty += Math.cos(t * f.f2 + f.ph) * f.ay + Math.sin(t * f.f2 * 1.9) * f.ay * .3;
 
-    // spring steering + damping + flutter
-    f.vx += (tx - f.x) * 3.2 * dt;
-    f.vy += (ty - f.y) * 3.2 * dt;
-    const dmp = Math.exp(-2.3 * dt);
-    f.vx *= dmp; f.vy *= dmp;
-    f.vx += (Math.random() - .5) * 90 * dt;
-    f.vy += (Math.random() - .5) * 90 * dt;
+    tx+=Math.sin(t*f.f1+f.ph)*f.ax+Math.sin(t*f.f1*2.3+f.ph*1.7)*f.ax*.3;
+    ty+=Math.cos(t*f.f2+f.ph)*f.ay+Math.sin(t*f.f2*1.9)*f.ay*.3;
 
-    let sp = Math.hypot(f.vx, f.vy);
-    const max = 430;
-    if (sp > max){ f.vx *= max / sp; f.vy *= max / sp; sp = max; }
-    f.x += f.vx * dt;
-    f.y += f.vy * dt;
+    f.vx+=(tx-f.x)*3.2*dt;
+    f.vy+=(ty-f.y)*3.2*dt;
 
-    // face the direction of flight
-    if (sp > 14){
-      const th = Math.atan2(f.vy, f.vx) * 180 / Math.PI;
-      const d = ((th - f.h + 540) % 360) - 180;
-      f.h += d * Math.min(1, dt * 5);
+    const dmp=Math.exp(-2.3*dt);
+    f.vx*=dmp;
+    f.vy*=dmp;
+
+    f.vx+=(Math.random()-.5)*90*dt;
+    f.vy+=(Math.random()-.5)*90*dt;
+
+    let sp=Math.hypot(f.vx,f.vy);
+    const max=430;
+
+    if(sp>max){
+      f.vx*=max/sp;
+      f.vy*=max/sp;
+      sp=max;
     }
-    const bob = Math.sin(t * 8 + f.ph) * 3.5;
-    f.el.style.transform = `translate3d(${f.x.toFixed(1)}px,${(f.y + bob).toFixed(1)}px,0) rotate(${(f.h + 90).toFixed(1)}deg)`;
 
-    // faster wings when moving fast
-    const fl = Math.max(.11, .26 - sp / 2200);
-    if (Math.abs(fl - f.fl) > .025){ f.fl = fl; f.el.style.setProperty('--fl', fl.toFixed(3) + 's'); }
+    f.x+=f.vx*dt;
+    f.y+=f.vy*dt;
 
-    // sparkle trail
-    f.acc += dt;
-    if (f.on && f.acc > .07){ f.acc = 0; sparkAt(f.x, f.y + bob, 16, f.spark); }
+    if(sp>14){
+      const th=Math.atan2(f.vy,f.vx)*180/Math.PI;
+      const d=((th-f.h+540)%360)-180;
+      f.h+=d*Math.min(1,dt*5);
+    }
+
+    const bob=Math.sin(t*8+f.ph)*3.5;
+
+    f.el.style.transform=
+      `translate3d(${f.x.toFixed(1)}px,${(f.y+bob).toFixed(1)}px,0) rotate(${(f.h+90).toFixed(1)}deg)`;
+
+    const fl=Math.max(.11,.26-sp/2200);
+
+    if(Math.abs(fl-f.fl)>.025){
+      f.fl=fl;
+      f.el.style.setProperty('--fl',fl.toFixed(3)+'s');
+    }
+
+    f.acc+=dt;
+
+    if(f.on&&f.acc>.07){
+      f.acc=0;
+      sparkAt(f.x,f.y+bob,16,f.spark);
+    }
   });
+
   requestAnimationFrame(frame);
 }
-if (flies.length) requestAnimationFrame(frame);
 
-/* =========================================================
-   CURTAINS: open straight away, content is already inside
-========================================================= */
-const curtains = $('#curtains');
-let opened = false;
+if(flies.length)requestAnimationFrame(frame);
+
+/* AUTOMATIC CURTAIN OPENING */
+const curtains=$('#curtains');
+let opened=false;
+
 function openCurtains(){
-  if (opened) return;
-  opened = true;
+  if(opened)return;
+
+  opened=true;
   curtains.classList.add('open');
-  for (let i = 0; i < 30; i++){
-    setTimeout(() => sparkAt(Math.random() * innerWidth, 40 + Math.random() * innerHeight * .7, 0, '#ffe29a'), i * 35);
+
+  for(let i=0;i<30;i++){
+    setTimeout(()=>{
+      sparkAt(
+        Math.random()*innerWidth,
+        40+Math.random()*innerHeight*.7,
+        0,
+        '#ead5aa'
+      );
+    },i*35);
   }
-  setTimeout(() => flies.forEach(f => { f.on = true; f.el.classList.add('on'); }), 1500);
-  setTimeout(() => { curtains.classList.add('done'); root.classList.remove('locked'); }, 2400);
-}
-setTimeout(openCurtains, 600);
-curtains.addEventListener('click', openCurtains);
-setTimeout(() => root.classList.remove('locked'), 4000);   // safety unlock
 
-/* =========================================================
-   CARD REVEAL ON SCROLL
-========================================================= */
-if ('IntersectionObserver' in window){
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold:.12, rootMargin:'0px 0px -6% 0px' });
-  $$('.reveal').forEach(el => io.observe(el));
-} else {
-  $$('.reveal').forEach(el => el.classList.add('in'));
+  setTimeout(()=>{
+    flies.forEach(f=>{
+      f.on=true;
+      f.el.classList.add('on');
+    });
+  },1500);
+
+  setTimeout(()=>{
+    curtains.classList.add('done');
+    root.classList.remove('locked');
+  },2400);
 }
 
-/* =========================================================
-   INTERACTIVE TOUCHES
-========================================================= */
-// 1) tap anywhere: petals + sparkles bloom, butterflies fly over to say hello
-document.addEventListener('pointerdown', e => {
-  if (!opened || e.target.closest('a,button,.seal')) return;
-  petalBurst(e.clientX, e.clientY, 12);
-  sparkBurst(e.clientX, e.clientY, 12);
-  override = { x:e.clientX, y:e.clientY, until:performance.now() + 2200 };
+setTimeout(openCurtains,600);
+curtains.addEventListener('click',openCurtains);
+
+setTimeout(()=>{
+  root.classList.remove('locked');
+},4000);
+
+/* CARD REVEAL */
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+
+  $$('.reveal').forEach(el=>io.observe(el));
+}else{
+  $$('.reveal').forEach(el=>el.classList.add('in'));
+}
+
+/* TOUCH SPARKLES AND BUTTERFLY MOVEMENT */
+document.addEventListener('pointerdown',e=>{
+  if(!opened||e.target.closest('a,button,.seal'))return;
+
+  sparkBurst(e.clientX,e.clientY,12);
+  override={
+    x:e.clientX,
+    y:e.clientY,
+    until:performance.now()+2200
+  };
 });
 
-// 2) card tilt + glare on desktop
-if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce){
-  $$('.cw').forEach(w => {
-    const c = $('.card', w);
-    w.addEventListener('pointermove', e => {
-      const r = c.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width;
-      const py = (e.clientY - r.top) / r.height;
-      c.style.setProperty('--ry', ((px - .5) * 7).toFixed(2) + 'deg');
-      c.style.setProperty('--rx', ((.5 - py) * 7).toFixed(2) + 'deg');
-      c.style.setProperty('--mx', (px * 100).toFixed(0) + '%');
-      c.style.setProperty('--my', (py * 100).toFixed(0) + '%');
+/* CARD TILT */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){
+  $$('.cw').forEach(w=>{
+    const c=$('.card',w);
+
+    w.addEventListener('pointermove',e=>{
+      const r=c.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width;
+      const py=(e.clientY-r.top)/r.height;
+
+      c.style.setProperty('--ry',((px-.5)*7).toFixed(2)+'deg');
+      c.style.setProperty('--rx',((.5-py)*7).toFixed(2)+'deg');
+      c.style.setProperty('--mx',(px*100).toFixed(0)+'%');
+      c.style.setProperty('--my',(py*100).toFixed(0)+'%');
     });
-    w.addEventListener('pointerleave', () => {
-      c.style.setProperty('--ry', '0deg');
-      c.style.setProperty('--rx', '0deg');
+
+    w.addEventListener('pointerleave',()=>{
+      c.style.setProperty('--ry','0deg');
+      c.style.setProperty('--rx','0deg');
     });
   });
 }
 
-// 3) wax seal reveals a blessing
-const seal = $('#seal'), dua = $('#dua');
-seal.addEventListener('click', () => {
-  const open = !seal.classList.contains('open');
-  seal.classList.toggle('open', open);
-  dua.classList.toggle('show', open);
-  seal.setAttribute('aria-expanded', open);
-  if (open){
-    const r = seal.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    petalBurst(cx, cy, 24);
-    sparkBurst(cx, cy, 18);
-    override = { x:cx, y:cy, until:performance.now() + 2600 };
+/* WAX SEAL */
+const seal=$('#seal');
+const dua=$('#dua');
+
+seal.addEventListener('click',()=>{
+  const open=!seal.classList.contains('open');
+
+  seal.classList.toggle('open',open);
+  dua.classList.toggle('show',open);
+  seal.setAttribute('aria-expanded',open);
+
+  if(open){
+    const r=seal.getBoundingClientRect();
+    const cx=r.left+r.width/2;
+    const cy=r.top+r.height/2;
+
+    sparkBurst(cx,cy,18);
+
+    override={
+      x:cx,
+      y:cy,
+      until:performance.now()+2600
+    };
   }
 });
 
-// 4) live countdown
-const target = new Date('2027-01-03T18:00:00+05:30').getTime();
-const cdEls = { D:$('#cdD'), H:$('#cdH'), M:$('#cdM'), S:$('#cdS') };
-function setCd(el, v){
-  const s = String(v).padStart(2, '0');
-  if (el.textContent !== s){
-    el.textContent = s;
+/* COUNTDOWN */
+const target=new Date('2027-01-03T18:00:00+05:30').getTime();
+
+const cdEls={
+  D:$('#cdD'),
+  H:$('#cdH'),
+  M:$('#cdM'),
+  S:$('#cdS')
+};
+
+function setCd(el,v){
+  const s=String(v).padStart(2,'0');
+
+  if(el.textContent!==s){
+    el.textContent=s;
     el.classList.add('pop');
-    setTimeout(() => el.classList.remove('pop'), 220);
+    setTimeout(()=>el.classList.remove('pop'),220);
   }
-}
-function updateCountdown(){
-  let d = target - Date.now();
-  if (d <= 0){
-    $('#cd').innerHTML = '<p class="text hl" style="grid-column:1/-1">The celebration is here ✦</p>';
-    return false;
-  }
-  const days = Math.floor(d / 864e5); d -= days * 864e5;
-  const hrs  = Math.floor(d / 36e5);  d -= hrs * 36e5;
-  const mins = Math.floor(d / 6e4);   d -= mins * 6e4;
-  setCd(cdEls.D, days); setCd(cdEls.H, hrs); setCd(cdEls.M, mins); setCd(cdEls.S, Math.floor(d / 1000));
-  return true;
-}
-if (updateCountdown()){
-  const id = setInterval(() => { if (!updateCountdown()) clearInterval(id); }, 1000);
 }
 
-/* =========================================================
-   CALENDAR FILE (.ics)
-========================================================= */
-$('#btnIcs').addEventListener('click', () => {
-  const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-  const ics = [
-    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Amal and Neslin//Wedding Reception//EN','CALSCALE:GREGORIAN',
-    'BEGIN:VEVENT','UID:amal-neslin-reception-2027@invitation','DTSTAMP:' + stamp,
-    'DTSTART:20270103T123000Z','DTEND:20270103T153000Z',            // 6:00 - 9:00 PM IST
+function updateCountdown(){
+  let d=target-Date.now();
+
+  if(d<=0){
+    $('#cd').innerHTML='<p class="text hl" style="grid-column:1/-1">The celebration is here ✦</p>';
+    return false;
+  }
+
+  const days=Math.floor(d/864e5);
+  d-=days*864e5;
+
+  const hrs=Math.floor(d/36e5);
+  d-=hrs*36e5;
+
+  const mins=Math.floor(d/6e4);
+  d-=mins*6e4;
+
+  setCd(cdEls.D,days);
+  setCd(cdEls.H,hrs);
+  setCd(cdEls.M,mins);
+  setCd(cdEls.S,Math.floor(d/1000));
+
+  return true;
+}
+
+if(updateCountdown()){
+  const id=setInterval(()=>{
+    if(!updateCountdown())clearInterval(id);
+  },1000);
+}
+
+/* CALENDAR FILE */
+$('#btnIcs').addEventListener('click',()=>{
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+
+  const ics=[
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Amal and Neslin//Wedding Reception//EN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:amal-neslin-reception-2027@invitation',
+    'DTSTAMP:'+stamp,
+    'DTSTART:20270103T123000Z',
+    'DTEND:20270103T153000Z',
     'SUMMARY:Wedding Reception - Amal Karim & Neslin Junaid',
     'LOCATION:Ranganath Kalyanamandapam\\, N. Paravur',
     'DESCRIPTION:Wedding Reception of Amal Karim and Neslin Junaid. Insha Allah.',
-    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Wedding Reception tomorrow','END:VALARM',
-    'END:VEVENT','END:VCALENDAR'
+    'BEGIN:VALARM',
+    'TRIGGER:-P1D',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Wedding Reception tomorrow',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
   ].join('\r\n');
-  const url = URL.createObjectURL(new Blob([ics], { type:'text/calendar;charset=utf-8' }));
-  const a = document.createElement('a');
-  a.href = url; a.download = 'Amal-and-Neslin-Wedding.ics';
-  document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+  const url=URL.createObjectURL(
+    new Blob([ics],{type:'text/calendar;charset=utf-8'})
+  );
+
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='Amal-and-Neslin-Wedding.ics';
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
 
-/* =========================================================
-   MUSIC
-========================================================= */
-/* =========================================================
-   MUSIC — AUTOPLAY WITH SMART FALLBACK
-========================================================= */
+/* MUSIC AUTOPLAY WITH BROWSER FALLBACK */
+const music=$('#weddingMusic');
+const musicBtn=$('#musicButton');
 
-const music = document.getElementById('weddingMusic');
-const musicBtn = document.getElementById('musicButton');
+music.volume=.8;
 
-music.volume = 0.8;
-
-async function startMusic() {
-    try {
-        await music.play();
-        musicBtn.classList.add('playing');
-        musicBtn.setAttribute('aria-label', 'Pause music');
-    } catch (error) {
-        console.log('Browser requires user interaction for music');
-    }
+async function startMusic(){
+  try{
+    await music.play();
+    musicBtn.classList.add('playing');
+    musicBtn.setAttribute('aria-label','Pause music');
+  }catch(error){
+    console.log('Browser requires user interaction for music');
+  }
 }
 
-// Attempt autoplay immediately
 startMusic();
+window.addEventListener('load',startMusic,{once:true});
 
-// Retry after the page loads
-window.addEventListener('load', startMusic, { once: true });
+function unlockMusic(){
+  if(music.paused)startMusic();
 
-// Start music on the first genuine interaction.
-// The automatic curtain animation does not count as interaction.
-function unlockMusic() {
-    if (music.paused) {
-        startMusic();
-    }
-
-    document.removeEventListener('pointerdown', unlockMusic);
-    document.removeEventListener('keydown', unlockMusic);
+  document.removeEventListener('pointerdown',unlockMusic);
+  document.removeEventListener('keydown',unlockMusic);
 }
 
-document.addEventListener('pointerdown', unlockMusic);
-document.addEventListener('keydown', unlockMusic);
+document.addEventListener('pointerdown',unlockMusic);
+document.addEventListener('keydown',unlockMusic);
 
-// Music button: play or pause
-musicBtn.addEventListener('click', async () => {
-    if (music.paused) {
-        await startMusic();
-    } else {
-        music.pause();
-        musicBtn.classList.remove('playing');
-        musicBtn.setAttribute('aria-label', 'Play music');
-    }
+musicBtn.addEventListener('click',async()=>{
+  if(music.paused){
+    await startMusic();
+  }else{
+    music.pause();
+    musicBtn.classList.remove('playing');
+    musicBtn.setAttribute('aria-label','Play music');
+  }
 });
 </script>
+
 </body>
 </html>

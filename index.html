@@ -2772,8 +2772,185 @@ section {
         margin-bottom: 8px;
     }
 }
+.final-seal-card-section {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 20px;
+}
 
+.final-seal-card {
+    position: relative;
+    width: min(390px, 90%);
+    padding: 55px 25px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.88),
+        rgba(250, 244, 229, 0.75)
+    );
+    box-shadow:
+        0 15px 45px rgba(130, 100, 40, 0.12),
+        inset 0 0 30px rgba(212, 175, 55, 0.08);
+    overflow: hidden;
+}
 
+.seal-caption {
+    color: #a8873d;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.golden-seal {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    border: 3px solid #d6b45b;
+    background: radial-gradient(circle at 35% 30%, #fff2bd, #c69b37 65%, #8f6a20);
+    color: #fffdf5;
+    box-shadow:
+        0 0 0 7px rgba(212, 175, 55, 0.12),
+        0 0 35px rgba(212, 175, 55, 0.4),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+    animation: sealGlow 2.5s infinite alternate;
+}
+
+.golden-seal:hover {
+    transform: scale(1.08) rotate(-5deg);
+}
+
+.seal-ampersand {
+    font-size: 20px;
+    margin: 0 3px;
+}
+
+.seal-hint {
+    margin-top: 28px;
+    color: #a8873d;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.arabic-blessing {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 1s ease, opacity 1s ease, margin 1s ease;
+}
+
+.arabic-blessing.show {
+    max-height: 250px;
+    opacity: 1;
+    margin-top: 30px;
+}
+
+.arabic-text {
+    color: #98752d;
+    font-size: 25px;
+    line-height: 2;
+    direction: rtl;
+    font-family: "Amiri", serif;
+}
+
+.blessing-translation {
+    color: #82704d;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.8;
+    font-style: italic;
+    margin-top: 12px;
+}
+
+@keyframes sealGlow {
+    from {
+        box-shadow: 0 0 0 5px rgba(212,175,55,0.1),
+                    0 0 18px rgba(212,175,55,0.25);
+    }
+    to {
+        box-shadow: 0 0 0 9px rgba(212,175,55,0.15),
+                    0 0 35px rgba(212,175,55,0.5);
+    }
+}
+.final-seal-card {
+    position: relative;
+}
+
+.blessing-close {
+    position: absolute;
+    top: 13px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(180, 145, 65, 0.35);
+    border-radius: 50%;
+    background: transparent;
+    color: #a8873d;
+    font-size: 21px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+}
+
+.blessing-close.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.arabic-blessing {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(15px);
+    transition: max-height 0.8s ease, opacity 0.7s ease,
+                transform 0.7s ease, margin 0.7s ease;
+}
+
+.arabic-blessing.show {
+    max-height: 300px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 25px;
+}
+
+.golden-seal {
+    position: relative;
+    z-index: 2;
+}
+
+.seal-sparkle {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+    color: #d5ad45;
+    font-size: 17px;
+    animation: sparkleBurst 1.2s ease-out forwards;
+}
+
+@keyframes sparkleBurst {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.2) rotate(0deg);
+    }
+    30% {
+        opacity: 1;
+        transform: translate(var(--spark-x), var(--spark-y)) scale(1.4) rotate(90deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(calc(var(--spark-x) * 1.5),
+                             calc(var(--spark-y) * 1.5))
+                   scale(0.2) rotate(180deg);
+    }
+}
 </style>
 </head>
 
@@ -2997,6 +3174,7 @@ section {
 
         </div>
     </section>
+    
 
     <!-- CONTACT -->
 
@@ -3020,6 +3198,36 @@ section {
 
         </div>
     </section>
+   <section class="final-seal-card-section">
+    <div class="final-seal-card">
+
+        <button class="blessing-close" id="blessingClose"
+                onclick="closeBlessing()" aria-label="Close blessing">
+            &times;
+        </button>
+
+        <p class="seal-caption">A BLESSING FOR THEIR NEW BEGINNING</p>
+
+        <button class="golden-seal" id="goldenSeal" onclick="revealBlessing()">
+            A <span class="seal-ampersand">&</span> N
+        </button>
+
+        <p class="seal-hint" id="sealHint">Touch the golden seal</p>
+
+        <div class="arabic-blessing" id="arabicBlessing">
+            <p class="arabic-text">
+                بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا
+                وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+            </p>
+
+            <p class="blessing-translation">
+                May Allah bless you both, shower His blessings upon you,
+                and unite you in goodness.
+            </p>
+        </div>
+
+    </div>
+</section>
 
     <footer>
         <p class="footer-small">WITH THE BLESSINGS OF ALLAH</p>
@@ -3033,6 +3241,8 @@ section {
         <p style="margin-top:25px;font-size:12px;">
             MADE WITH LOVE
         </p>
+
+        
     </footer>
 
 </div>
@@ -3365,6 +3575,39 @@ setInterval(createButterfly, 3500);
     build();
     requestAnimationFrame(frame);
 })();
+function revealBlessing() {
+    const blessing = document.getElementById("arabicBlessing");
+    const hint = document.getElementById("sealHint");
+    const close = document.getElementById("blessingClose");
+    const card = document.querySelector(".final-seal-card");
+
+    if (blessing.classList.contains("show")) {
+        blessing.classList.remove("show");
+        close.classList.remove("visible");
+        hint.textContent = "Touch the golden seal";
+        return;
+    }
+
+    blessing.classList.add("show");
+    close.classList.add("visible");
+    hint.textContent = "With love and duas";
+
+    for (let i = 0; i < 28; i++) {
+        const sparkle = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 28;
+        const distance = 65 + Math.random() * 65;
+
+        sparkle.className = "seal-sparkle";
+        sparkle.textContent = i % 3 === 0 ? "✦" : "✧";
+        sparkle.style.left = "50%";
+        sparkle.style.top = "42%";
+        sparkle.style.setProperty("--spark-x", `${Math.cos(angle) * distance}px`);
+        sparkle.style.setProperty("--spark-y", `${Math.sin(angle) * distance}px`);
+
+        card.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 1300);
+    }
+}
 
 </script>
 </body>

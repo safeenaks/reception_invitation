@@ -2456,16 +2456,16 @@ section {
 
     background: linear-gradient(
         145deg,
-        rgba(255,225,190,.12),
-        rgba(255,190,210,.55),
-        rgba(230,193,255,.25)
+        rgba(255,226,192,.18),
+        rgba(255,182,208,.6),
+        rgba(224,182,255,.3)
     );
 
-    border: 1px solid rgba(255,220,220,.65);
+    border: 1px solid rgba(255,222,226,.72);
 
     box-shadow:
-        0 0 7px rgba(255,180,220,.7),
-        0 0 17px rgba(216,167,255,.35);
+        0 0 7px rgba(255,176,218,.72),
+        0 0 17px rgba(210,160,255,.36);
 
     backdrop-filter: blur(2px);
 }
@@ -3187,7 +3187,7 @@ setInterval(createButterfly, 3500);
     function build() {
         layer.innerHTML = "";
         items.length = 0;
-        const total = vw < 620 ? 7 : 11;
+        const total = vw < 620 ? 11 : 17;
 
         for (let i = 0; i < total; i++) {
             const el = document.createElement("span");
